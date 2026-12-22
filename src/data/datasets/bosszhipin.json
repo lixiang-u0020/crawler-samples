@@ -1,0 +1,980 @@
+{
+  "slug": "bosszhipin",
+  "name": "BOSS直聘",
+  "englishName": "BOSS Zhipin App",
+  "platform": "android",
+  "category": "招聘求职",
+  "domainLabel": "android · v14.210",
+  "summary": "Android 客户端（14.210）深圳地区「Python爬虫」岗位检索去重样本，包含薪资、商圈、公司规模、行业、学历经验及岗位描述。",
+  "highlights": [
+    "SQLite 去重落地 38 条岗位记录",
+    "已移除内部会话参数"
+  ],
+  "tags": [
+    "Android",
+    "招聘岗位"
+  ],
+  "updatedAt": "2026-12-22",
+  "datasets": [
+    {
+      "id": "jobs-python-sz",
+      "name": "深圳 Python 爬虫岗位",
+      "subtitle": "Job Listings (Shenzhen)",
+      "description": "38 条去重后的招聘卡片记录，覆盖薪资区间、行政区/商圈、行业规模与 JD 摘要。",
+      "sourceTotalCount": 38,
+      "sampleCount": 38,
+      "capturedAt": "2026-12-22",
+      "primaryColumns": [
+        "job_name",
+        "salary",
+        "company",
+        "industry",
+        "location",
+        "experience",
+        "degree",
+        "scale"
+      ],
+      "schema": [
+        {
+          "name": "job_id",
+          "type": "string",
+          "description": "脱敏岗位 ID",
+          "fillRate": 100,
+          "example": "592****847",
+          "primary": false
+        },
+        {
+          "name": "job_name",
+          "type": "string",
+          "description": "岗位名称",
+          "fillRate": 100,
+          "example": "数据采集工程师",
+          "primary": true
+        },
+        {
+          "name": "salary",
+          "type": "string",
+          "description": "薪资范围",
+          "fillRate": 100,
+          "example": "10-15K",
+          "primary": true
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "description": "公司简称",
+          "fillRate": 100,
+          "example": "融聚汇",
+          "primary": true
+        },
+        {
+          "name": "industry",
+          "type": "string",
+          "description": "所属行业",
+          "fillRate": 100,
+          "example": "大数据",
+          "primary": true
+        },
+        {
+          "name": "scale",
+          "type": "string",
+          "description": "公司规模",
+          "fillRate": 100,
+          "example": "100-499人",
+          "primary": true
+        },
+        {
+          "name": "stage",
+          "type": "string",
+          "description": "融资阶段",
+          "fillRate": 100,
+          "example": "—",
+          "primary": false
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "description": "城市 / 区域 / 商圈",
+          "fillRate": 100,
+          "example": "深圳 · 南山区 · 科技园",
+          "primary": true
+        },
+        {
+          "name": "experience",
+          "type": "string",
+          "description": "经验要求",
+          "fillRate": 100,
+          "example": "1-3年",
+          "primary": true
+        },
+        {
+          "name": "degree",
+          "type": "string",
+          "description": "学历要求",
+          "fillRate": 100,
+          "example": "学历不限",
+          "primary": true
+        },
+        {
+          "name": "boss_masked",
+          "type": "string",
+          "description": "脱敏招聘方称呼",
+          "fillRate": 100,
+          "example": "江*士",
+          "primary": false
+        },
+        {
+          "name": "boss_title",
+          "type": "string",
+          "description": "招聘方职位",
+          "fillRate": 100,
+          "example": "HR",
+          "primary": false
+        },
+        {
+          "name": "job_desc",
+          "type": "string",
+          "description": "岗位职责摘要",
+          "fillRate": 100,
+          "example": "熟练python及主流爬虫框架（scrapy等），熟悉requests/并发调度…",
+          "primary": false
+        },
+        {
+          "name": "labels",
+          "type": "array",
+          "description": "岗位要求标签",
+          "fillRate": 100,
+          "example": "1-3年, 学历不限",
+          "primary": false
+        },
+        {
+          "name": "updated_at",
+          "type": "datetime",
+          "description": "采集更新时间",
+          "fillRate": 100,
+          "example": "2026-12-22 09:59:39",
+          "primary": false
+        }
+      ],
+      "records": [
+        {
+          "job_id": "592****847",
+          "job_name": "数据采集工程师",
+          "salary": "10-15K",
+          "company": "融聚汇",
+          "industry": "大数据",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 南山区 · 科技园",
+          "experience": "1-3年",
+          "degree": "学历不限",
+          "boss_masked": "江*士",
+          "boss_title": "HR",
+          "job_desc": "熟练python及主流爬虫框架（scrapy等），熟悉requests/并发调度/任务队列",
+          "labels": [
+            "1-3年",
+            "学历不限"
+          ],
+          "updated_at": "2026-12-22 09:59:39"
+        },
+        {
+          "job_id": "587****677",
+          "job_name": "爬虫工程师",
+          "salary": "10-15K",
+          "company": "莫林国旅",
+          "industry": "旅游/景区",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 龙华区 · 民治",
+          "experience": "1-3年",
+          "degree": "大专",
+          "boss_masked": "田*生",
+          "boss_title": "招聘者",
+          "job_desc": "数据采集与策略制定：对指定网站、app及多平台（如电商、短视频、公众号等）进行数据抓取，制定可持续的",
+          "labels": [
+            "1-3年",
+            "大专"
+          ],
+          "updated_at": "2026-12-22 09:59:39"
+        },
+        {
+          "job_id": "549****060",
+          "job_name": "爬虫负责人（跨境电商）",
+          "salary": "20-30K·13薪",
+          "company": "雷特科技",
+          "industry": "电子商务",
+          "scale": "1000-9999人",
+          "stage": "—",
+          "location": "深圳 · 龙华区 · 民治",
+          "experience": "5-10年",
+          "degree": "大专",
+          "boss_masked": "杨*",
+          "boss_title": "HR",
+          "job_desc": "熟练掌握 python（requests/scrapy/playwright/selenium 等至",
+          "labels": [
+            "5-10年",
+            "大专",
+            "风控对抗",
+            "加密参数",
+            "js逆向"
+          ],
+          "updated_at": "2026-12-22 09:59:39"
+        },
+        {
+          "job_id": "432****738",
+          "job_name": "爬虫开发工程师",
+          "salary": "13-26K",
+          "company": "天泰",
+          "industry": "电子商务",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳",
+          "experience": "3-5年",
+          "degree": "大专",
+          "boss_masked": "刘*生",
+          "boss_title": "招聘总监",
+          "job_desc": "如python、java，3年以上实际的爬虫项目经验",
+          "labels": [
+            "3-5年",
+            "大专",
+            "爬虫",
+            "Java",
+            "MySQL"
+          ],
+          "updated_at": "2026-12-22 09:59:39"
+        },
+        {
+          "job_id": "413****333",
+          "job_name": "爬虫组长",
+          "salary": "15-25K",
+          "company": "豫程",
+          "industry": "其他专业服务",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 南山区 · 科技园",
+          "experience": "3-5年",
+          "degree": "大专",
+          "boss_masked": "田*宾",
+          "boss_title": "人事",
+          "job_desc": "3年以上java或python工作经验，基础扎实，熟悉io、多线程、并发编程",
+          "labels": [
+            "3-5年",
+            "大专",
+            "爬取数据    JS逆向"
+          ],
+          "updated_at": "2026-12-22 09:59:39"
+        },
+        {
+          "job_id": "596****037",
+          "job_name": "python开发工程师",
+          "salary": "14-28K",
+          "company": "星城影像器材有限公司",
+          "industry": "电子商务",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "刘*生",
+          "boss_title": "人力资源HRBP",
+          "job_desc": "{'abstractSource': 0, 'content': '使用python开发数据处理脚本'}",
+          "labels": [
+            "3-5年",
+            "本科",
+            "爬虫经验",
+            "PostgreSQL",
+            "财务相关知识"
+          ],
+          "updated_at": "2026-12-22 00:49:39"
+        },
+        {
+          "job_id": "594****442",
+          "job_name": "Java/Python 开发工程师",
+          "salary": "15-20K",
+          "company": "智汇蓝媒",
+          "industry": "广告营销",
+          "scale": "20-99人",
+          "stage": "—",
+          "location": "深圳 · 宝安区 · 西乡",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "邱*生",
+          "boss_title": "总经理",
+          "job_desc": "{'abstractSource': 0, 'content': '使用 python 完成网页自动化采集，维护多 ai 平台问答抓取、正文与引用提取，处理页面改版、登'}",
+          "labels": [
+            "3-5年",
+            "本科",
+            "Java",
+            "大数据经验",
+            "云计算经验"
+          ],
+          "updated_at": "2026-12-22 00:49:39"
+        },
+        {
+          "job_id": "592****155",
+          "job_name": "爬虫工程师（自动化）",
+          "salary": "20-30K·13薪",
+          "company": "盛东来科技",
+          "industry": "互联网",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 南山区 · 科技园",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "叶*生",
+          "boss_title": "人事",
+          "job_desc": "{'abstractSource': 0, 'content': '实现批量注册、登录、数据抓取、信息校验、流程调度等功能'}",
+          "labels": [
+            "3-5年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:39"
+        },
+        {
+          "job_id": "68830983",
+          "job_name": "Python开发",
+          "salary": "10-15K",
+          "company": "中软国际",
+          "industry": "计算机软件",
+          "scale": "10000人以上",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "罗*",
+          "boss_title": "高端招聘顾问",
+          "job_desc": "{'abstractSource': 0, 'content': 'python脚本开发，能够高效实现自动化任务和数据处理'}",
+          "labels": [
+            "3-5年",
+            "本科",
+            "爬虫",
+            "Scrapy",
+            "MySQL"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "596****211",
+          "job_name": "python开发工程师（电商、AI项目）",
+          "salary": "14-28K",
+          "company": "星城影像器材有限公司",
+          "industry": "电子商务",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "刘*生",
+          "boss_title": "人力资源HRBP",
+          "job_desc": "{'abstractSource': 0, 'content': '使用python开发数据处理脚本'}",
+          "labels": [
+            "1-3年",
+            "本科",
+            "爬虫经验",
+            "PostgreSQL",
+            "财务相关知识"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "595****548",
+          "job_name": "Python开发工程师（视频理解 / 内容分析）",
+          "salary": "15-25K·15薪",
+          "company": "枫叶互动",
+          "industry": "游戏",
+          "scale": "1000-9999人",
+          "stage": "—",
+          "location": "深圳 · 南山区 · 科技园",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "孙*士",
+          "boss_title": "HRBP",
+          "job_desc": "{'abstractSource': 0, 'content': '熟悉 pytorch 模型部署和推理加速（gpu、onnx、tensorrt、量化）'}",
+          "labels": [
+            "1-3年",
+            "本科",
+            "Python",
+            "Docker",
+            "Redis"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "594****047",
+          "job_name": "数据采集工程师",
+          "salary": "13-20K",
+          "company": "元征科技",
+          "industry": "互联网",
+          "scale": "1000-9999人",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "周*熠",
+          "boss_title": "人事专员",
+          "job_desc": "{'abstractSource': 0, 'content': '编程能力：熟练掌握python编程语言，精通爬虫相关技术，熟练使用requests、beautifu'}",
+          "labels": [
+            "1-3年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "594****873",
+          "job_name": "数据挖掘（要会Python开发，会核履历哦）",
+          "salary": "11-16K",
+          "company": "润和软件",
+          "industry": "互联网",
+          "scale": "10000人以上",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "王*士",
+          "boss_title": "招聘HR",
+          "job_desc": "{'abstractSource': 0, 'content': '负责ai数据中心智能化业务子系统的数据运维与质量改进工作，包括数据链路交付保障、数据及模型疑难问题攻'}",
+          "labels": [
+            "1-3年",
+            "本科",
+            "数据挖掘",
+            "Python"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "593****866",
+          "job_name": "数据采集工程师",
+          "salary": "9-14K",
+          "company": "润和软件",
+          "industry": "互联网",
+          "scale": "10000人以上",
+          "stage": "—",
+          "location": "深圳 · 福田区 · 车公庙",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "李*",
+          "boss_title": "招聘者",
+          "job_desc": "{'abstractSource': 0, 'content': '熟练python开发语言，熟练掌握scrapy等主流爬虫框架，具备js逆向、各类反爬机制应对的实战经'}",
+          "labels": [
+            "3-5年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "593****233",
+          "job_name": "数据采集工程师",
+          "salary": "12-18K",
+          "company": "食铁兽科技",
+          "industry": "其他制造业",
+          "scale": "20-99人",
+          "stage": "—",
+          "location": "深圳 · 南山区 · 科技园",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "于*洛",
+          "boss_title": "HRBP",
+          "job_desc": "{'abstractSource': 0, 'content': '熟悉 python，能够独立编写数据采集及批量数据处理脚本'}",
+          "labels": [
+            "1-3年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "592****994",
+          "job_name": "AI全栈工程师（全/兼职均可）",
+          "salary": "15-30K",
+          "company": "比比尔照明",
+          "industry": "进出口贸易",
+          "scale": "20-99人",
+          "stage": "—",
+          "location": "深圳 · 南山区 · 科技园",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "姚*士",
+          "boss_title": "人事HRM",
+          "job_desc": "{'abstractSource': 0, 'content': '全栈基础：前端（react / vue / next 等）、后端（python / node.js '}",
+          "labels": [
+            "1-3年",
+            "本科",
+            "Spring/Spring Boot",
+            "后端开发经验",
+            "全栈侧重后端"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "591****791",
+          "job_name": "量化研究员",
+          "salary": "10-15K",
+          "company": "海南夯牛私募基金管理",
+          "industry": "基金",
+          "scale": "0-20人",
+          "stage": "—",
+          "location": "深圳 · 福田区 · 车公庙",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "周*帆",
+          "boss_title": "人事",
+          "job_desc": "{'abstractSource': 0, 'content': '熟练掌握python/c++等编程语言，拥有良好的代码规范与工程能力'}",
+          "labels": [
+            "1-3年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "586****434",
+          "job_name": "爬虫工程师（跨境电商+双休+大平台）",
+          "salary": "10-15K·13薪",
+          "company": "亚飞电商",
+          "industry": "电子商务",
+          "scale": "1000-9999人",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "朱*士",
+          "boss_title": "招聘主管",
+          "job_desc": "岗位职责： 1.负责国外主流电商平台（如 Amazon、eBay、aliexpress等）等网站数据的稳定、高效、合规采集和后台任务执行等； 2.针对目标网站的反爬策略，研发动态绕过方案，保障数据采集的持续性和成功率； 3.基于Playwright构建自动化工作流，实现从数据采集",
+          "labels": [
+            "1-3年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 09:59:39"
+        },
+        {
+          "job_id": "585****088",
+          "job_name": "中级python开发工程师",
+          "salary": "13-20K·14薪",
+          "company": "广东宥安科技有限公司",
+          "industry": "计算机软件",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 宝安区 · 西乡",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "蒋*权",
+          "boss_title": "招聘主管",
+          "job_desc": "{'abstractSource': 0, 'content': '熟练掌握python语言，具备扎实的编程基础与良好的编码习惯'}",
+          "labels": [
+            "1-3年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "560****756",
+          "job_name": "数据采集工程师",
+          "salary": "20-25K",
+          "company": "立创商城",
+          "industry": "电子商务",
+          "scale": "1000-9999人",
+          "stage": "—",
+          "location": "深圳 · 福田区 · 梅林",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "黄*士",
+          "boss_title": "招聘者",
+          "job_desc": "{'abstractSource': 0, 'content': '精通python 语言，爬虫基本原理，熟悉scrapy / scrapy-redis等爬虫框架，熟悉'}",
+          "labels": [
+            "3-5年",
+            "本科",
+            "Python",
+            "Kafka",
+            "Scrapy"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "559****717",
+          "job_name": "爬虫工程师（自动化）",
+          "salary": "20-30K·13薪",
+          "company": "盛东来科技",
+          "industry": "互联网",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 南山区 · 科技园",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "夏*士",
+          "boss_title": "人事主管",
+          "job_desc": "{'abstractSource': 0, 'content': '实现批量注册、登录、数据抓取、信息校验、流程调度等功能'}",
+          "labels": [
+            "3-5年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "553****799",
+          "job_name": "python量化交易程序员",
+          "salary": "10-15K",
+          "company": "巨石峰科技",
+          "industry": "互联网",
+          "scale": "20-99人",
+          "stage": "—",
+          "location": "深圳",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "刘*语",
+          "boss_title": "招聘者",
+          "job_desc": "{'abstractSource': 0, 'content': '基于 python 搭建量化交易系统，对接证券 / 期货等金融市场 api，完成数据获取、订单执行、'}",
+          "labels": [
+            "1-3年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "551****421",
+          "job_name": "逆向开发工程师（python）   SaaS|跨境电商",
+          "salary": "15-25K·13薪",
+          "company": "店小秘",
+          "industry": "互联网",
+          "scale": "1000-9999人",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "何*士",
+          "boss_title": "HR",
+          "job_desc": "{'abstractSource': 0, 'content': '熟练使用 python 进行相关开发'}",
+          "labels": [
+            "3-5年",
+            "本科",
+            "爬虫经验",
+            "MySQL",
+            "Python"
+          ],
+          "updated_at": "2026-12-22 00:49:38"
+        },
+        {
+          "job_id": "596****593",
+          "job_name": "python开发工程师（电商、AI项目）",
+          "salary": "14-28K",
+          "company": "星城影像器材有限公司",
+          "industry": "电子商务",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "刘*生",
+          "boss_title": "人力资源HRBP",
+          "job_desc": "{'abstractSource': 0, 'content': '使用python开发数据处理脚本'}",
+          "labels": [
+            "1-3年",
+            "本科",
+            "爬虫经验",
+            "PostgreSQL",
+            "财务相关知识"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "594****364",
+          "job_name": "Python自动化开发工程师（高薪面议）",
+          "salary": "18-25K·13薪",
+          "company": "盛东来科技",
+          "industry": "互联网",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 南山区 · 科技园",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "夏*士",
+          "boss_title": "人事主管",
+          "job_desc": "{'abstractSource': 0, 'content': 'python爬虫及web自动化开发背景'}",
+          "labels": [
+            "3-5年",
+            "本科",
+            "Python",
+            "Selenium",
+            "Docker"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "593****840",
+          "job_name": "大数据爬虫工程师",
+          "salary": "10-15K·13薪",
+          "company": "中泓在线",
+          "industry": "互联网",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 南山区 · 科技园",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "张*生",
+          "boss_title": "招聘者",
+          "job_desc": "一、岗位职责 1. 数据采集体系建设：设计并开发高可用分布式爬虫系统，通过精准的数据采集能力构建多源数据矩阵，为业务决策与运营策略提供坚实的数据底座。 2. 反爬攻防与突破：深入研究各类反爬策略（如IP封禁、验证码拦截、动态JS渲染、接口加密等），通过技术手段实现稳定突破，保障数",
+          "labels": [
+            "1-3年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:50:38"
+        },
+        {
+          "job_id": "592****805",
+          "job_name": "全栈开发 AI 电商自动化",
+          "salary": "12-20K",
+          "company": "深圳月儿花",
+          "industry": "电子商务",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "郭*士",
+          "boss_title": "招聘主管",
+          "job_desc": "{'abstractSource': 0, 'content': '用 ai agent、rpa、python、cursor、claude code、codex、n8n'}",
+          "labels": [
+            "3-5年",
+            "本科",
+            "Python",
+            "Nginx",
+            "PostgreSQL"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "586****982",
+          "job_name": "python工程师（逆向）",
+          "salary": "15-28K·13薪",
+          "company": "店小秘",
+          "industry": "互联网",
+          "scale": "1000-9999人",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "何*士",
+          "boss_title": "HR",
+          "job_desc": "岗位要求： 1、熟悉网页逆向工作， 能快速分析网页加密方式及对应的处理方法; 2、爬虫程序开发、维护和监控， 提升爬虫效率和质量; 任职要求： 1、3年以上实际逆向工作经验，熟练使用 python 进行相关开发; 2、熟练使用Fiddler、Charles、BurpSuite、T",
+          "labels": [
+            "3-5年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "586****008",
+          "job_name": "大数据采集工程师【爬虫】",
+          "salary": "10-12K",
+          "company": "得理科技",
+          "industry": "计算机软件",
+          "scale": "20-99人",
+          "stage": "—",
+          "location": "深圳",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "林*士",
+          "boss_title": "招聘者",
+          "job_desc": "{'abstractSource': 0, 'content': '熟悉python或java语言，熟练使用requests、selenium等技术实现高并发稳定抓取'}",
+          "labels": [
+            "1-3年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "581****802",
+          "job_name": "爬虫开发工程师（大规模数据采集）",
+          "salary": "15-30K·14薪",
+          "company": "探迹",
+          "industry": "互联网",
+          "scale": "1000-9999人",
+          "stage": "—",
+          "location": "深圳 · 罗湖区 · 国贸",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "何*士",
+          "boss_title": "招聘专家",
+          "job_desc": "{'abstractSource': 0, 'content': '计算机相关专业，2‑5 年 python 爬虫开发实战经验'}",
+          "labels": [
+            "3-5年",
+            "本科",
+            "Python",
+            "Django",
+            "MongoDB"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "574****563",
+          "job_name": "数据采集开发工程师（跨境RPA+AI爬虫方向）",
+          "salary": "15-25K",
+          "company": "谱程集团",
+          "industry": "智能硬件/消费电子",
+          "scale": "500-999人",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "林*生",
+          "boss_title": "技术",
+          "job_desc": "{'abstractSource': 0, 'content': '涵盖商品、订单、广告、店铺报表等数据抓取、解析、清洗与结构化入库，熟悉亚马逊各类数据采集规则，适配平'}",
+          "labels": [
+            "3-5年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "564****922",
+          "job_name": "爬虫工程师（跨境电商+双休+大平台）",
+          "salary": "12-17K·13薪",
+          "company": "亚飞电商",
+          "industry": "电子商务",
+          "scale": "1000-9999人",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "吴*生",
+          "boss_title": "招聘者",
+          "job_desc": "工作职责 1.负责国外主流电商平台（如 Amazon、eBay、aliexpress等）等网站数据的稳定、高效、合规采集和后台任务执行等； 2.针对目标网站的反爬策略，研发动态绕过方案，保障数据采集的持续性和成功率； 3.基于Playwright构建自动化工作流，实现从数据采集/",
+          "labels": [
+            "1-3年",
+            "本科",
+            "Scrapy",
+            "爬虫经验",
+            "PostgreSQL"
+          ],
+          "updated_at": "2026-12-22 00:50:39"
+        },
+        {
+          "job_id": "551****472",
+          "job_name": "Python开发（线上面试/双休/全额社保）",
+          "salary": "11-14K",
+          "company": "北京软通动力云计...",
+          "industry": "互联网",
+          "scale": "10000人以上",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "潘*士",
+          "boss_title": "招聘者",
+          "job_desc": "{'abstractSource': 0, 'content': '对 python 语言有深入的理解与运用，熟练掌握常用的 python开发框架（如 fastapi/'}",
+          "labels": [
+            "3-5年",
+            "本科",
+            "爬虫经验",
+            "PyTorch",
+            "分布式经验"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "513****754",
+          "job_name": "跨境电商数据采集工程师（数据建仓方向）",
+          "salary": "10-15K",
+          "company": "星彪科技",
+          "industry": "电子商务",
+          "scale": "100-499人",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "丁*士",
+          "boss_title": "人事经理",
+          "job_desc": "{'abstractSource': 0, 'content': '具备\\xa0python\\xa0爬虫开发能力，熟练使用\\xa0scrapy、selenium、playwright\\xa0等'}",
+          "labels": [
+            "1-3年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "511****650",
+          "job_name": "爬虫工程师",
+          "salary": "9-14K",
+          "company": "万数科技",
+          "industry": "互联网",
+          "scale": "0-20人",
+          "stage": "—",
+          "location": "深圳 · 南山区 · 科技园",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "刘*生",
+          "boss_title": "招聘负责人",
+          "job_desc": "{'abstractSource': 0, 'content': '熟练掌握 python 和 ai agent 开发'}",
+          "labels": [
+            "1-3年",
+            "本科",
+            "Golang",
+            "Scrapy",
+            "爬虫经验"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "482****339",
+          "job_name": "爬虫开发工程师（Python）",
+          "salary": "20-25K·14薪",
+          "company": "合元",
+          "industry": "电子/硬件开发",
+          "scale": "10000人以上",
+          "stage": "—",
+          "location": "深圳 · 宝安区 · 沙井",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "陈*生",
+          "boss_title": "高级招聘师",
+          "job_desc": "{'abstractSource': 0, 'content': '本科及以上学历，3年以上python开发经验，熟悉scrapy、pyppeteer、playwrig'}",
+          "labels": [
+            "3-5年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "438****226",
+          "job_name": "python",
+          "salary": "12-15K·13薪",
+          "company": "中软国际",
+          "industry": "计算机软件",
+          "scale": "10000人以上",
+          "stage": "—",
+          "location": "深圳 · 龙岗区 · 坂田",
+          "experience": "3-5年",
+          "degree": "本科",
+          "boss_masked": "张*生",
+          "boss_title": "HR",
+          "job_desc": "{'abstractSource': 0, 'content': '熟练掌握python语言，能熟练使用django、flask等框架结构进行项目开发'}",
+          "labels": [
+            "3-5年",
+            "本科",
+            "爬虫经验",
+            "Django",
+            "Python"
+          ],
+          "updated_at": "2026-12-22 00:49:36"
+        },
+        {
+          "job_id": "545****812",
+          "job_name": "爬虫开发工程师",
+          "salary": "11-16K",
+          "company": "小多头",
+          "industry": "互联网",
+          "scale": "20-99人",
+          "stage": "—",
+          "location": "深圳 · 福田区 · 会展中心",
+          "experience": "1-3年",
+          "degree": "本科",
+          "boss_masked": "颜*生",
+          "boss_title": "HR",
+          "job_desc": "【岗位职责】 1、负责网络公开数据的抓取与采集，包括网页端、移动端 APP 及接口数据； 2、设计并优化爬虫策略，解决目标网站的反爬机制（如验证码、IP 封禁、JS 加密等）； 3、分析 APP 网络请求，进行接口抓包（Charles/Fiddler）及参数逆向（脱壳、Hook）",
+          "labels": [
+            "1-3年",
+            "本科"
+          ],
+          "updated_at": "2026-12-22 00:49:35"
+        }
+      ]
+    }
+  ]
+}

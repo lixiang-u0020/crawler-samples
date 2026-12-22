@@ -1,0 +1,431 @@
+{
+  "slug": "qikan",
+  "name": "维普期刊",
+  "englishName": "CQVIP Journals",
+  "platform": "web",
+  "category": "学术文献",
+  "domainLabel": "qikan.cqvip.com",
+  "summary": "中文学术期刊检索结果目录样本，提取期刊名称、内部期刊编码（gch）与检索页索引。",
+  "highlights": [
+    "当前检索池标注文献总量约 1,598 万篇",
+    "完整提取 60 种匹配期刊编码与名称"
+  ],
+  "tags": [
+    "学术期刊",
+    "检索目录"
+  ],
+  "updatedAt": "2026-10-14",
+  "datasets": [
+    {
+      "id": "journal-list",
+      "name": "期刊检索目录",
+      "subtitle": "Journal Search List",
+      "description": "60 种学术期刊检索结果，包含期刊编码（gch）与标准刊名。",
+      "sourceTotalCount": 15988489,
+      "sampleCount": 60,
+      "capturedAt": "2026-10-14",
+      "primaryColumns": [
+        "journal_code",
+        "journal_name",
+        "source",
+        "detail_path"
+      ],
+      "schema": [
+        {
+          "name": "journal_code",
+          "type": "string",
+          "description": "期刊编码（gch）",
+          "fillRate": 100,
+          "example": "96922A",
+          "primary": true
+        },
+        {
+          "name": "journal_name",
+          "type": "string",
+          "description": "期刊名称",
+          "fillRate": 100,
+          "example": "湖南师范大学教育科学学报",
+          "primary": true
+        },
+        {
+          "name": "source",
+          "type": "string",
+          "description": "数据源站点",
+          "fillRate": 100,
+          "example": "维普期刊网",
+          "primary": true
+        },
+        {
+          "name": "detail_path",
+          "type": "string",
+          "description": "站内相对路径",
+          "fillRate": 100,
+          "example": "/Qikan/Journal/Summary?gch=96922A",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "journal_code": "96922A",
+          "journal_name": "湖南师范大学教育科学学报",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=96922A"
+        },
+        {
+          "journal_code": "80164X",
+          "journal_name": "云南师范大学学报（哲学社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80164X"
+        },
+        {
+          "journal_code": "83053X",
+          "journal_name": "福建师范大学学报（哲学社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=83053X"
+        },
+        {
+          "journal_code": "90237A",
+          "journal_name": "现代大学教育",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=90237A"
+        },
+        {
+          "journal_code": "84191A",
+          "journal_name": "现代教育管理",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=84191A"
+        },
+        {
+          "journal_code": "80390X",
+          "journal_name": "马克思主义与现实",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80390X"
+        },
+        {
+          "journal_code": "85245B",
+          "journal_name": "终身教育研究",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=85245B"
+        },
+        {
+          "journal_code": "82058X",
+          "journal_name": "中国教育学刊",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=82058X"
+        },
+        {
+          "journal_code": "81258A",
+          "journal_name": "教育学报",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=81258A"
+        },
+        {
+          "journal_code": "98487C",
+          "journal_name": "中国教育信息化",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=98487C"
+        },
+        {
+          "journal_code": "81233A",
+          "journal_name": "大学教育科学",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=81233A"
+        },
+        {
+          "journal_code": "80978X",
+          "journal_name": "中小学管理",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80978X"
+        },
+        {
+          "journal_code": "86932X",
+          "journal_name": "华东师范大学学报（教育科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=86932X"
+        },
+        {
+          "journal_code": "80164X",
+          "journal_name": "云南师范大学学报（哲学社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80164X"
+        },
+        {
+          "journal_code": "82058X",
+          "journal_name": "中国教育学刊",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=82058X"
+        },
+        {
+          "journal_code": "93287X",
+          "journal_name": "山西师大学报（社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=93287X"
+        },
+        {
+          "journal_code": "85115X",
+          "journal_name": "天津师范大学学报（基础教育版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=85115X"
+        },
+        {
+          "journal_code": "98487C",
+          "journal_name": "中国教育信息化",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=98487C"
+        },
+        {
+          "journal_code": "98487C",
+          "journal_name": "中国教育信息化",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=98487C"
+        },
+        {
+          "journal_code": "81968A",
+          "journal_name": "比较教育学报",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=81968A"
+        },
+        {
+          "journal_code": "96922A",
+          "journal_name": "湖南师范大学教育科学学报",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=96922A"
+        },
+        {
+          "journal_code": "80164X",
+          "journal_name": "云南师范大学学报（哲学社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80164X"
+        },
+        {
+          "journal_code": "83053X",
+          "journal_name": "福建师范大学学报（哲学社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=83053X"
+        },
+        {
+          "journal_code": "90237A",
+          "journal_name": "现代大学教育",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=90237A"
+        },
+        {
+          "journal_code": "84191A",
+          "journal_name": "现代教育管理",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=84191A"
+        },
+        {
+          "journal_code": "80390X",
+          "journal_name": "马克思主义与现实",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80390X"
+        },
+        {
+          "journal_code": "85245B",
+          "journal_name": "终身教育研究",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=85245B"
+        },
+        {
+          "journal_code": "82058X",
+          "journal_name": "中国教育学刊",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=82058X"
+        },
+        {
+          "journal_code": "81258A",
+          "journal_name": "教育学报",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=81258A"
+        },
+        {
+          "journal_code": "98487C",
+          "journal_name": "中国教育信息化",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=98487C"
+        },
+        {
+          "journal_code": "81233A",
+          "journal_name": "大学教育科学",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=81233A"
+        },
+        {
+          "journal_code": "80978X",
+          "journal_name": "中小学管理",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80978X"
+        },
+        {
+          "journal_code": "86932X",
+          "journal_name": "华东师范大学学报（教育科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=86932X"
+        },
+        {
+          "journal_code": "80164X",
+          "journal_name": "云南师范大学学报（哲学社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80164X"
+        },
+        {
+          "journal_code": "82058X",
+          "journal_name": "中国教育学刊",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=82058X"
+        },
+        {
+          "journal_code": "93287X",
+          "journal_name": "山西师大学报（社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=93287X"
+        },
+        {
+          "journal_code": "85115X",
+          "journal_name": "天津师范大学学报（基础教育版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=85115X"
+        },
+        {
+          "journal_code": "98487C",
+          "journal_name": "中国教育信息化",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=98487C"
+        },
+        {
+          "journal_code": "98487C",
+          "journal_name": "中国教育信息化",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=98487C"
+        },
+        {
+          "journal_code": "81968A",
+          "journal_name": "比较教育学报",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=81968A"
+        },
+        {
+          "journal_code": "96922A",
+          "journal_name": "湖南师范大学教育科学学报",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=96922A"
+        },
+        {
+          "journal_code": "80164X",
+          "journal_name": "云南师范大学学报（哲学社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80164X"
+        },
+        {
+          "journal_code": "83053X",
+          "journal_name": "福建师范大学学报（哲学社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=83053X"
+        },
+        {
+          "journal_code": "90237A",
+          "journal_name": "现代大学教育",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=90237A"
+        },
+        {
+          "journal_code": "84191A",
+          "journal_name": "现代教育管理",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=84191A"
+        },
+        {
+          "journal_code": "80390X",
+          "journal_name": "马克思主义与现实",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80390X"
+        },
+        {
+          "journal_code": "85245B",
+          "journal_name": "终身教育研究",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=85245B"
+        },
+        {
+          "journal_code": "82058X",
+          "journal_name": "中国教育学刊",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=82058X"
+        },
+        {
+          "journal_code": "81258A",
+          "journal_name": "教育学报",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=81258A"
+        },
+        {
+          "journal_code": "98487C",
+          "journal_name": "中国教育信息化",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=98487C"
+        },
+        {
+          "journal_code": "81233A",
+          "journal_name": "大学教育科学",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=81233A"
+        },
+        {
+          "journal_code": "80978X",
+          "journal_name": "中小学管理",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80978X"
+        },
+        {
+          "journal_code": "86932X",
+          "journal_name": "华东师范大学学报（教育科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=86932X"
+        },
+        {
+          "journal_code": "80164X",
+          "journal_name": "云南师范大学学报（哲学社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=80164X"
+        },
+        {
+          "journal_code": "82058X",
+          "journal_name": "中国教育学刊",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=82058X"
+        },
+        {
+          "journal_code": "93287X",
+          "journal_name": "山西师大学报（社会科学版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=93287X"
+        },
+        {
+          "journal_code": "85115X",
+          "journal_name": "天津师范大学学报（基础教育版）",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=85115X"
+        },
+        {
+          "journal_code": "98487C",
+          "journal_name": "中国教育信息化",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=98487C"
+        },
+        {
+          "journal_code": "98487C",
+          "journal_name": "中国教育信息化",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=98487C"
+        },
+        {
+          "journal_code": "81968A",
+          "journal_name": "比较教育学报",
+          "source": "维普期刊网",
+          "detail_path": "/Qikan/Journal/Summary?gch=81968A"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1257 @@
+{
+  "slug": "xiaohongshu",
+  "name": "小红书社区",
+  "englishName": "Xiaohongshu Notes & Comments",
+  "category": "图文社区",
+  "domainLabel": "xiaohongshu.com",
+  "summary": "涵盖关键词检索流、创作者笔记正文详情与多级评论树的三层 JSONL 增量采集样本，适配舆情与内容生态分析。",
+  "highlights": [
+    "统一版本化 Schema（search-note / note-detail / comment）便于下游数仓入库",
+    "支持断点续采（checkpoint）与多维度互动指标标准化整型转换",
+    "评论样本包含属地分布（IP Location）与二级回复计数结构"
+  ],
+  "tags": [
+    "JSONL 增量流",
+    "搜索/详情/评论三层",
+    "Schema 版本化",
+    "属地与互动统计"
+  ],
+  "updatedAt": "2026-10-22",
+  "datasets": [
+    {
+      "id": "search-notes",
+      "name": "关键词检索笔记",
+      "subtitle": "Keyword Search Feed",
+      "description": "从 931 条关键词检索结果中抽样 30 条（头部高赞 + 中腰部样本），展示搜索卡片字段与互动总分。",
+      "sourceTotalCount": 931,
+      "sampleCount": 30,
+      "capturedAt": "2026-09-21",
+      "primaryColumns": [
+        "note_id",
+        "title",
+        "note_type",
+        "author_masked",
+        "liked_count",
+        "collected_count",
+        "comment_count",
+        "engagement_total"
+      ],
+      "schema": [
+        {
+          "name": "note_id",
+          "type": "string",
+          "description": "脱敏笔记唯一 ID",
+          "fillRate": 100,
+          "example": "65dc69****cc7f",
+          "primary": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "笔记标题",
+          "fillRate": 100,
+          "example": "恋は戦争！",
+          "primary": true
+        },
+        {
+          "name": "note_type",
+          "type": "enum",
+          "description": "笔记形态（normal 图文 / video 视频）",
+          "fillRate": 100,
+          "example": "video",
+          "primary": true
+        },
+        {
+          "name": "author_masked",
+          "type": "string",
+          "description": "脱敏作者昵称",
+          "fillRate": 100,
+          "example": "g***u",
+          "primary": true
+        },
+        {
+          "name": "liked_count",
+          "type": "number",
+          "description": "点赞数（已标准化为整数）",
+          "fillRate": 100,
+          "example": "339571",
+          "primary": true
+        },
+        {
+          "name": "collected_count",
+          "type": "number",
+          "description": "收藏数",
+          "fillRate": 100,
+          "example": "62485",
+          "primary": true
+        },
+        {
+          "name": "comment_count",
+          "type": "number",
+          "description": "评论数",
+          "fillRate": 100,
+          "example": "2540",
+          "primary": true
+        },
+        {
+          "name": "shared_count",
+          "type": "number",
+          "description": "转发数",
+          "fillRate": 100,
+          "example": "3846",
+          "primary": false
+        },
+        {
+          "name": "engagement_total",
+          "type": "number",
+          "description": "赞+藏+评+转综合互动量",
+          "fillRate": 100,
+          "example": "408442",
+          "primary": true
+        },
+        {
+          "name": "schema_version",
+          "type": "string",
+          "description": "采集数据契约版本号",
+          "fillRate": 100,
+          "example": "xhs-next/search-note/v1",
+          "primary": false
+        }
+      ],
+      "records": [
+        {
+          "note_id": "65dc69****cc7f",
+          "title": "恋は戦争！",
+          "note_type": "video",
+          "author_masked": "g***u",
+          "liked_count": 339571,
+          "collected_count": 62485,
+          "comment_count": 2540,
+          "shared_count": 3846,
+          "engagement_total": 408442,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "69a18b****b834",
+          "title": "已老实，求放过",
+          "note_type": "video",
+          "author_masked": "全***u",
+          "liked_count": 115656,
+          "collected_count": 15738,
+          "comment_count": 976,
+          "shared_count": 4942,
+          "engagement_total": 137312,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6a8180****d509",
+          "title": "“你可能不认识我 但你一定听过我的声音”",
+          "note_type": "video",
+          "author_masked": "k***辑",
+          "liked_count": 113975,
+          "collected_count": 23294,
+          "comment_count": 2013,
+          "shared_count": 9025,
+          "engagement_total": 148307,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "690b32****8504",
+          "title": "想成为术力口P主，但不会让歌姬唱歌怎么办?",
+          "note_type": "video",
+          "author_masked": "三**长",
+          "liked_count": 96618,
+          "collected_count": 56344,
+          "comment_count": 910,
+          "shared_count": 4848,
+          "engagement_total": 158720,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6a99a6****05d1",
+          "title": "你再说你没听过术力口",
+          "note_type": "video",
+          "author_masked": "汉**董",
+          "liked_count": 67324,
+          "collected_count": 23732,
+          "comment_count": 3163,
+          "shared_count": 12471,
+          "engagement_total": 106690,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "699575****0fd3",
+          "title": "拉链miku",
+          "note_type": "normal",
+          "author_masked": "K***d",
+          "liked_count": 63951,
+          "collected_count": 3821,
+          "comment_count": 464,
+          "shared_count": 1350,
+          "engagement_total": 69586,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "68a59a****c522",
+          "title": "画了今年交响乐的六宝，但是神人构图",
+          "note_type": "normal",
+          "author_masked": "K***d",
+          "liked_count": 55635,
+          "collected_count": 5373,
+          "comment_count": 630,
+          "shared_count": 2611,
+          "engagement_total": 64249,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6909cd****55af",
+          "title": "朋友说这张图值得单独发一个帖子🩵",
+          "note_type": "normal",
+          "author_masked": "S***i",
+          "liked_count": 53453,
+          "collected_count": 3778,
+          "comment_count": 736,
+          "shared_count": 2296,
+          "engagement_total": 60263,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "67ff49****1ff2",
+          "title": "💚🫵🖤",
+          "note_type": "normal",
+          "author_masked": "H***_",
+          "liked_count": 52985,
+          "collected_count": 4051,
+          "comment_count": 431,
+          "shared_count": 712,
+          "engagement_total": 58179,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6aa3dc****aa64",
+          "title": "你关注的歌姬破万啦！翻唱了像笨蛋一样！",
+          "note_type": "video",
+          "author_masked": "顔***l",
+          "liked_count": 51891,
+          "collected_count": 8038,
+          "comment_count": 875,
+          "shared_count": 888,
+          "engagement_total": 61692,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "68fa01****0be9",
+          "title": "！！？？......",
+          "note_type": "normal",
+          "author_masked": "K***d",
+          "liked_count": 51858,
+          "collected_count": 4083,
+          "comment_count": 368,
+          "shared_count": 1549,
+          "engagement_total": 57858,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6a085c****212c",
+          "title": "这个版型也是牛逼克拉斯好吧",
+          "note_type": "video",
+          "author_masked": "叫***王",
+          "liked_count": 43757,
+          "collected_count": 4064,
+          "comment_count": 444,
+          "shared_count": 362,
+          "engagement_total": 48627,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "68554b****5276",
+          "title": "🍊：MikuMiku！帮我拍张照片(≧∀≦)",
+          "note_type": "video",
+          "author_masked": "M***E",
+          "liked_count": 41100,
+          "collected_count": 3959,
+          "comment_count": 79,
+          "shared_count": 488,
+          "engagement_total": 45626,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "69a19f****d994",
+          "title": "给15年前能连跳十分钟的自己跪了…😐",
+          "note_type": "video",
+          "author_masked": "柳**米",
+          "liked_count": 36066,
+          "collected_count": 4177,
+          "comment_count": 410,
+          "shared_count": 911,
+          "engagement_total": 41564,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6a5c45****0deb",
+          "title": "Vocaloid全员低保真Lo-fi小动画",
+          "note_type": "video",
+          "author_masked": "织***吱",
+          "liked_count": 35837,
+          "collected_count": 9901,
+          "comment_count": 341,
+          "shared_count": 1892,
+          "engagement_total": 47971,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6aa91f****579f",
+          "title": "最想画的一集",
+          "note_type": "normal",
+          "author_masked": "K***d",
+          "liked_count": 34734,
+          "collected_count": 2641,
+          "comment_count": 300,
+          "shared_count": 1225,
+          "engagement_total": 38900,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6a5237****70b1",
+          "title": "谁是你的本命？我是你的本命！",
+          "note_type": "video",
+          "author_masked": "雾***头",
+          "liked_count": 34698,
+          "collected_count": 3918,
+          "comment_count": 511,
+          "shared_count": 1810,
+          "engagement_total": 40937,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "69d70e****d668",
+          "title": "盛夏、8月の湿度",
+          "note_type": "normal",
+          "author_masked": "烟***糖",
+          "liked_count": 34607,
+          "collected_count": 2784,
+          "comment_count": 315,
+          "shared_count": 1077,
+          "engagement_total": 38783,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "687b76****2333",
+          "title": "🦋",
+          "note_type": "normal",
+          "author_masked": "盐*咸",
+          "liked_count": 33452,
+          "collected_count": 810,
+          "comment_count": 408,
+          "shared_count": 1122,
+          "engagement_total": 35792,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6a2fe7****23fc",
+          "title": "使魔双子",
+          "note_type": "video",
+          "author_masked": "硝*壜",
+          "liked_count": 32463,
+          "collected_count": 3759,
+          "comment_count": 130,
+          "shared_count": 1353,
+          "engagement_total": 37705,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6aa0d6****36b0",
+          "title": "腿音未来出手办啦",
+          "note_type": "video",
+          "author_masked": "手*姬",
+          "liked_count": 678,
+          "collected_count": 110,
+          "comment_count": 7,
+          "shared_count": 92,
+          "engagement_total": 887,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6a20bc****0400",
+          "title": "不当偶像了？大爷版Vocaloid的副业大猜想！",
+          "note_type": "normal",
+          "author_masked": "t***i",
+          "liked_count": 1827,
+          "collected_count": 194,
+          "comment_count": 19,
+          "shared_count": 37,
+          "engagement_total": 2077,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6a2a1a****5b12",
+          "title": "在这样的夜里接到急救电话——恋色病栋",
+          "note_type": "video",
+          "author_masked": "特*嗷",
+          "liked_count": 1642,
+          "collected_count": 312,
+          "comment_count": 7,
+          "shared_count": 62,
+          "engagement_total": 2023,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6ab000****b9cf",
+          "title": "老资历来了",
+          "note_type": "normal",
+          "author_masked": "四***徒",
+          "liked_count": 1,
+          "collected_count": 0,
+          "comment_count": 0,
+          "shared_count": 0,
+          "engagement_total": 1,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6aaf71****19cc",
+          "title": "Vocaloid社将在周一的KCLSU Welcome Fair！",
+          "note_type": "normal",
+          "author_masked": "K***团",
+          "liked_count": 12,
+          "collected_count": 1,
+          "comment_count": 2,
+          "shared_count": 4,
+          "engagement_total": 19,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6a9bf8****20f7",
+          "title": "老二次元死而无憾了…🥹",
+          "note_type": "normal",
+          "author_masked": "一***饭",
+          "liked_count": 3671,
+          "collected_count": 251,
+          "comment_count": 17,
+          "shared_count": 129,
+          "engagement_total": 4068,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6a6b88****61ae",
+          "title": "flower collection💐✨",
+          "note_type": "normal",
+          "author_masked": "曲***a",
+          "liked_count": 264,
+          "collected_count": 33,
+          "comment_count": 1,
+          "shared_count": 17,
+          "engagement_total": 315,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6aaf38****e64d",
+          "title": "有没有人想跟我约计划呀。。",
+          "note_type": "normal",
+          "author_masked": "珉*",
+          "liked_count": 2,
+          "collected_count": 0,
+          "comment_count": 0,
+          "shared_count": 0,
+          "engagement_total": 2,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "6a7e98****28cc",
+          "title": "看我约的live2d✨miku面捕展示（白幼瘦审美）",
+          "note_type": "video",
+          "author_masked": "玄*酱",
+          "liked_count": 1500,
+          "collected_count": 210,
+          "comment_count": 34,
+          "shared_count": 54,
+          "engagement_total": 1798,
+          "schema_version": "xhs-next/search-note/v1"
+        },
+        {
+          "note_id": "69b620****be1c",
+          "title": "厦门cu泛vocaloid街道活动！！！",
+          "note_type": "normal",
+          "author_masked": "p**o",
+          "liked_count": 81,
+          "collected_count": 5,
+          "comment_count": 29,
+          "shared_count": 7,
+          "engagement_total": 122,
+          "schema_version": "xhs-next/search-note/v1"
+        }
+      ]
+    },
+    {
+      "id": "note-details",
+      "name": "创作者笔记详情",
+      "subtitle": "Author Note Details",
+      "description": "从 235 条深度详情记录中提取 25 条，包含正文摘要、配图数量与精确发布时间。",
+      "sourceTotalCount": 235,
+      "sampleCount": 25,
+      "capturedAt": "2026-09-21",
+      "primaryColumns": [
+        "note_id",
+        "title",
+        "excerpt",
+        "image_count",
+        "liked_count",
+        "collected_count",
+        "published_at"
+      ],
+      "schema": [
+        {
+          "name": "note_id",
+          "type": "string",
+          "description": "脱敏笔记唯一 ID",
+          "fillRate": 100,
+          "example": "68fc42****266e",
+          "primary": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "笔记标题",
+          "fillRate": 100,
+          "example": "被高人指点了。。。最近睡得好香！！",
+          "primary": true
+        },
+        {
+          "name": "excerpt",
+          "type": "string",
+          "description": "清洗后的正文摘要",
+          "fillRate": 100,
+          "example": "点上予里山人的线香。。。那烟雾慢悠悠往上飘。。。跟被按了慢放键似的！闻着那味儿。。。…",
+          "primary": true
+        },
+        {
+          "name": "note_type",
+          "type": "enum",
+          "description": "笔记类型",
+          "fillRate": 100,
+          "example": "normal",
+          "primary": false
+        },
+        {
+          "name": "image_count",
+          "type": "number",
+          "description": "正文图片数量",
+          "fillRate": 100,
+          "example": "5",
+          "primary": true
+        },
+        {
+          "name": "liked_count",
+          "type": "number",
+          "description": "点赞数",
+          "fillRate": 100,
+          "example": "5759",
+          "primary": true
+        },
+        {
+          "name": "collected_count",
+          "type": "number",
+          "description": "收藏数",
+          "fillRate": 100,
+          "example": "1621",
+          "primary": true
+        },
+        {
+          "name": "comment_count",
+          "type": "number",
+          "description": "评论数",
+          "fillRate": 100,
+          "example": "178",
+          "primary": false
+        },
+        {
+          "name": "shared_count",
+          "type": "number",
+          "description": "分享数",
+          "fillRate": 100,
+          "example": "428",
+          "primary": false
+        },
+        {
+          "name": "published_at",
+          "type": "datetime",
+          "description": "发布时间（UTC+8）",
+          "fillRate": 100,
+          "example": "2025-10-25 15:48:37",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "note_id": "68fc42****266e",
+          "title": "被高人指点了。。。最近睡得好香！！",
+          "excerpt": "点上予里山人的线香。。。那烟雾慢悠悠往上飘。。。跟被按了慢放键似的！闻着那味儿。。。金木水火土的气息好像全钻进鼻子里。。。整个人瞬间松弛得像刚卸了千斤重担！ 之前失眠到数羊数到羊都嫌我烦。。。现在点根这线香。。。没等烟雾飘完一半。。。眼皮子就沉得跟灌了铅似的！连做的梦都透着股草木清香气。。。睡醒脑子清明得能直接开干三份…",
+          "note_type": "normal",
+          "image_count": 5,
+          "liked_count": 5759,
+          "collected_count": 1621,
+          "comment_count": 178,
+          "shared_count": 428,
+          "published_at": "2025-10-25 15:48:37"
+        },
+        {
+          "note_id": "6880db****6377",
+          "title": "I-DLE里，我竟然像她?!",
+          "excerpt": "#话题测试w[话题]# #只是长得有点像而已[话题]##奇奇怪怪的挑战[话题]##idle[话题]# #IDLE[话题]# #赵美延[话题]# #Minnie[话题]# #田小娟[话题]# #宋雨琦[话题]# #叶舒华[话题]# #你最喜欢I-DLE中的谁？[投票]#",
+          "note_type": "normal",
+          "image_count": 6,
+          "liked_count": 2828,
+          "collected_count": 804,
+          "comment_count": 4794,
+          "shared_count": 77,
+          "published_at": "2025-07-23 20:53:40"
+        },
+        {
+          "note_id": "6a4242****02e6",
+          "title": "拒绝出门秒脱妆！到底谁才是油皮真爱？",
+          "excerpt": "最近这天热得简直像个大蒸笼，每天早起精心化好的妆，挤个地铁到公司就只剩满面油光了，斑驳脱妆真的让人特别抓狂。我把风最大的两支油皮粉底液拿出来测评了半个月，今天就用大白话给姐妹们掰开了讲讲到底该怎么选[害羞R] MAC无瑕粉底液，脸上痘印瑕疵比较多又爱出油的人可以直接锁死，它就是油皮瑕疵皮的天菜。痘印泛红轻轻一拍就差不多…",
+          "note_type": "normal",
+          "image_count": 6,
+          "liked_count": 2474,
+          "collected_count": 805,
+          "comment_count": 274,
+          "shared_count": 88,
+          "published_at": "2026-06-29 19:55:21"
+        },
+        {
+          "note_id": "69eb6e****2817",
+          "title": "这俩纯是睡醒后乱用都好看的主儿。。",
+          "excerpt": "感觉油皮选气垫真的像在开盲盒，要么斑驳卡成东非大裂谷要么下午就暗沉得像换了个人。最近手头同时在用MAC卷王和毛戈平黑羽翼，真的都还不错，俩都是那种睡醒还没完全清醒、随便拍两下就能出门的主儿。 先说MAC这块，能快速拍出无瑕雾光肌的真卷王。 粉质真的超级细腻，是那种透着微微雾光感的妈生好皮。连像我脸颊容易起皮的地方，都能…",
+          "note_type": "normal",
+          "image_count": 6,
+          "liked_count": 2218,
+          "collected_count": 834,
+          "comment_count": 211,
+          "shared_count": 117,
+          "published_at": "2026-04-24 22:44:30"
+        },
+        {
+          "note_id": "6a39ff****0be3",
+          "title": "无痛放大双眼！手残党也能画出妈生嘭感卧蚕",
+          "excerpt": "每天早八踩点出门，看着镜子里没睡醒的肿眼泡，想画个卧蚕提提神，结果手一抖就成了卡粉显脏的黑眼圈。最近实在受不了，把风很大的两支热门款拿来跟你们唠唠，帮大家在买买买的路上少走弯路。 如果你像我一样眼下容易干，又想要那种一眼惊艳的立体无辜感，我这几天死磕的这支ooo双头卧蚕笔绝对会直接硬控你！它的膏体触感真的是我摸过最像高…",
+          "note_type": "normal",
+          "image_count": 6,
+          "liked_count": 1803,
+          "collected_count": 575,
+          "comment_count": 89,
+          "shared_count": 13,
+          "published_at": "2026-06-24 10:54:53"
+        },
+        {
+          "note_id": "6a1d49****2382",
+          "title": "兜兜转转，我的化妆包里最后只剩这两块饼了",
+          "excerpt": "作为一个用过无数粉饼的粉饼控，踩了不知道有多少斑驳结块的大坑了，最后试来试去，能让我一直回购的、用到铁皮的也就只有毛戈平粉饼和NARS大白饼这两位了。尤其是毛戈平这块，简直成了我的本命！！！平时出门化十次妆，有八次我都会雷打不动地选它。两块饼都是我的心头大好，一个主打通透无瑕，一个主打微光清透，出门带着它们真的超级无敌…",
+          "note_type": "normal",
+          "image_count": 5,
+          "liked_count": 1717,
+          "collected_count": 692,
+          "comment_count": 102,
+          "shared_count": 33,
+          "published_at": "2026-06-06 10:44:34"
+        },
+        {
+          "note_id": "6a44e9****2141",
+          "title": "鬼东西 狂出汗居然越夜越好看！！！！",
+          "excerpt": "爆能出汗爆出油的夏天，混油皮真的要疯了！！！！出门五分钟脱妆两小时，真的试遍了各种底妆。今天必须来说说我觉得持妆效果非常好的两瓶粉底液！一个是最近用到让我非常惊喜的彩棠小圆管2.0混油版，另一个是经典老网红DW。大夏天就这么交替着带妆户外暴走、吃辣火锅，结果每次照镜子脸上的底妆居然都稳如泰山。 先说彩棠小圆管2.0混油…",
+          "note_type": "normal",
+          "image_count": 6,
+          "liked_count": 1556,
+          "collected_count": 549,
+          "comment_count": 215,
+          "shared_count": 24,
+          "published_at": "2026-07-02 16:31:29"
+        },
+        {
+          "note_id": "6a477d****76f5",
+          "title": "居然在浴室里洗出了高级海岛度假香！",
+          "excerpt": "平常上一天班回来整个人又累又黏，身上涂了防晒更是觉得毛孔都被闷得麻麻赖赖的只想赶紧洗个热水澡回回血。但是感觉每天洗澡就像在机械的完成任务，直到用了独特艾琳沐浴露，才发现以前洗澡真的是在瞎对付！！我相信大家买沐浴露肯定是冲着洗得干净去的，但这瓶绝对是不能错过的宝藏香氛品！！每天洗澡就像在给身心做一场沉浸式的香氛SPA，用…",
+          "note_type": "normal",
+          "image_count": 4,
+          "liked_count": 1449,
+          "collected_count": 474,
+          "comment_count": 202,
+          "shared_count": 19,
+          "published_at": "2026-07-05 21:49:42"
+        },
+        {
+          "note_id": "6a82b7****e678",
+          "title": "如果大油田这辈子只能留一块气垫。。。",
+          "excerpt": "那一定是毛戈平的黑羽翼气垫！！ 都知道油皮选合适的气垫真的非常的困难，试过很多气垫，想要遮瑕好一点的，要么上脸就会很厚很闷，想要那种比较透气的呢，但是我发现它的控油能力也不太行，尤其到夏天，大中午就开始脱妆。。。 所以我第一次用黑羽翼时候就完全打开新世界，不夸张的说这块气垫吊打我一众油皮粉底，他的粉是非常细的，拍在脸上…",
+          "note_type": "normal",
+          "image_count": 6,
+          "liked_count": 1384,
+          "collected_count": 485,
+          "comment_count": 225,
+          "shared_count": 6,
+          "published_at": "2026-08-19 09:44:08"
+        },
+        {
+          "note_id": "6a2666****f832",
+          "title": "拒绝猪油蒙脸！油敏皮的通勤户外防晒搭子",
+          "excerpt": "每到夏天，我的脸就像个行走的“反光板”，鼻翼两边的油光简直能炒菜。作为资深油敏皮，涂防晒真的是个技术活——涂厚了闷痘，涂薄了又像个双色冰淇淋，最气人的是跟底妆疯狂打架！前几天出去玩，实在是不想顶着大太阳“裸奔”，就借了朋友的怡思丁双抗防晒和怡思丁小蓝瓶，结果一用直接真香了，这对CP简直是来报恩的吧！ 1️⃣怡思丁双抗防…",
+          "note_type": "normal",
+          "image_count": 9,
+          "liked_count": 1345,
+          "collected_count": 424,
+          "comment_count": 24,
+          "shared_count": 8,
+          "published_at": "2026-06-08 15:24:04"
+        },
+        {
+          "note_id": "6a1ff6****422b",
+          "title": "早八伪素颜的秘密，油敏皮的护肤终点站",
+          "excerpt": "本人典型外油内干的红荒肌本肌，一到换季或者熬夜赶早八，脸颊就容易泛红起皮，T区又油得能炒菜。 护肤主打一个维稳修护，控油的同时不能拔干影响后续上妆，最好还能减缓一下泛红。 踩过无数厚重护肤品的坑后，终于认清了现实，精简护肤才是王道。最近上学一直在用珂润家新出的琉光平衡系列，真的是把我的大红脸和出油问题按得死死的，妥妥的…",
+          "note_type": "normal",
+          "image_count": 6,
+          "liked_count": 1314,
+          "collected_count": 427,
+          "comment_count": 34,
+          "shared_count": 8,
+          "published_at": "2026-06-07 11:16:23"
+        },
+        {
+          "note_id": "6a3357****1f5a",
+          "title": "画梅：夏天想养出抛光肌，千万别乱糊脸了！",
+          "excerpt": "最近连着加班熬夜，早上照镜子真的会两眼一黑。。。本来夏天出油出汗就多，整张脸外油内干，摸起来疙疙瘩瘩的，不仅暗沉没气色，上妆还疯狂卡粉搓泥。 眼看着天气越来越热，那些一层叠一层、闷得透不过气的水乳是真的不敢往脸上糊了。就像画梅老师常念叨的：“护肤要看天吃饭，夏天一定要学会给皮肤做减法！” 想要赶走脸上的这层“乌云”，急…",
+          "note_type": "normal",
+          "image_count": 6,
+          "liked_count": 1258,
+          "collected_count": 401,
+          "comment_count": 70,
+          "shared_count": 9,
+          "published_at": "2026-06-19 11:55:13"
+        },
+        {
+          "note_id": "6a7af2****dcb4",
+          "title": "9敏！呼吸间都是自带going的美女味！！",
+          "excerpt": "谁懂啊！！约会气氛都烘托到那儿了，正准备凑近说句悄悄话，结果嘴里隐隐约约飘出一丝怪味……浪漫滤镜直接碎一地！！简直让人当场社死！！其实日常光靠刷牙只能清洁25%！特别是吃完饭和早上刚醒来的时候，🦠分解食物残渣产生硫化物，嘴直接凑得没法见人！ 想要约会快速升温，嘴巴自带香香的勾引感，连呼吸都散发着清甜！！日常真的必须用漱…",
+          "note_type": "normal",
+          "image_count": 3,
+          "liked_count": 1256,
+          "collected_count": 414,
+          "comment_count": 100,
+          "shared_count": 7,
+          "published_at": "2026-08-11 18:13:04"
+        },
+        {
+          "note_id": "6a797d****6b9f",
+          "title": "早晚轮换涂真香了！！",
+          "excerpt": "谁懂脆弱薄皮想k老又怕垮的痛！！一遇到换季或者熬夜，脸蛋不是泛红发干得像砂纸，就是肉眼可见的松垮疲态，整张脸像开了衰老特效一样没法看！！前阵子周末去拍写真，脸红得连粉底都挂不住，化妆师顺手拿了创福康这俩次抛给我糊脸上，这下真悟了。。。 这肤感真的直接封神！！这两支都是PETG环保塑料材质，很好掰开，完全不伤手，倒出来是…",
+          "note_type": "normal",
+          "image_count": 5,
+          "liked_count": 1227,
+          "collected_count": 396,
+          "comment_count": 95,
+          "shared_count": 9,
+          "published_at": "2026-08-10 16:39:53"
+        },
+        {
+          "note_id": "6aa3a4****0d1f",
+          "title": "毛戈平这个花花遮瑕有点东西。。。",
+          "excerpt": "之前看到毛戈平和花花联名的时候我就超级期待，尤其是这盘花花遮瑕。包装上的花花揉眼的样子真要被萌到不行，放在化妆台上精致又特别，盘子本身也小巧，出门补妆塞进包里刚刚好。 里面的三种颜色不仅调色很正，搭配起来也很实用，一盘就能把全脸的小瑕疵遮得干干净净。三文鱼色适合修饰黑眼圈和暗沉，浅米色可以提亮泪沟、眼下凹陷，裸肤色则用…",
+          "note_type": "normal",
+          "image_count": 4,
+          "liked_count": 1222,
+          "collected_count": 390,
+          "comment_count": 169,
+          "shared_count": 9,
+          "published_at": "2026-09-11 16:01:35"
+        },
+        {
+          "note_id": "6a2bd7****bb88",
+          "title": "干皮有了它，斑驳卡粉是不可能的。。。",
+          "excerpt": "干皮每次上完底妆还挺满意的，一到下午就开始斑驳卡粉，跟着网上的教程学手法买上妆工具。结果折腾半天依旧于事无补。。求你们都去试试极密精华DD霜！！用对适合自己肤质的底妆，想要拥有清透服帖又持久的妈生好皮根本不难！ 它挤出来是那种软糯丝滑的轻乳霜质地，在脸上推开的瞬间，就像是干渴的肌肤猛地灌下了一大杯清甜的朝露，咻地一下就…",
+          "note_type": "normal",
+          "image_count": 5,
+          "liked_count": 1221,
+          "collected_count": 411,
+          "comment_count": 46,
+          "shared_count": 7,
+          "published_at": "2026-06-13 09:57:21"
+        },
+        {
+          "note_id": "6a82f6****12b9",
+          "title": "开学军训带这俩防晒赢麻了。。。",
+          "excerpt": "经历过军训的学姐必须来说句大实话：军训防晒没买对，开学合照直接黑出两个度！尤其咱们敏肌，暴晒出汗脸还容易发烫泛红，防晒选不对更是双重遭罪！听劝！军训包里请直接把薇诺娜修白盾+防晒喷雾这两支死死锁住！ 站军姿的底气全靠薇诺娜修白盾！防晒力简直是为军训量身定制！高倍防晒全波段防护，还主打一个防水防汗防摩擦！操场暴晒、暴汗如…",
+          "note_type": "normal",
+          "image_count": 5,
+          "liked_count": 1218,
+          "collected_count": 411,
+          "comment_count": 116,
+          "shared_count": 11,
+          "published_at": "2026-08-18 15:33:51"
+        },
+        {
+          "note_id": "6a3e2c****de92",
+          "title": "终于找到不和底妆打架的满分防晒…",
+          "excerpt": "今年夏天真的太太太热了🔥，涂防晒出点汗10支有9支都是白芝麻！！！整个人黏糊糊的像裹了一层保鲜膜，极其抓狂。后来被朋友按头安利了骆驼这支橙三角防晒才找到了解法。 挤出来真的就是水牛奶，抹在脸上简直就像冰丝滑过一样，几乎是眨个眼的功夫，脸颊就变成了干净清透的哑光状态，而且完全没有以往那种闷毛孔的厚重感。 而且SPF还高！…",
+          "note_type": "normal",
+          "image_count": 7,
+          "liked_count": 1210,
+          "collected_count": 374,
+          "comment_count": 61,
+          "shared_count": 13,
+          "published_at": "2026-06-26 17:05:49"
+        },
+        {
+          "note_id": "6a019f****b1b2",
+          "title": "想知道现在还有人纠结这仨吗？？？",
+          "excerpt": "想知道现在还有人纠结这仨吗？？？ 我说句干皮才是选粉底液最难的有人认同吗！要么就是滋润到位了但是持妆力完全不行，不然就是遮瑕不够，我在买粉底液上都快砸了快好几万，终于试出来三瓶我觉得效果不错的！ 1️⃣ 毛戈平水奶油粉底液 这款我真的要给它磕一个！第一次试到一款干皮粉底液可以把滋润度、遮瑕和持妆平衡的这么妙！ 名字叫“…",
+          "note_type": "normal",
+          "image_count": 6,
+          "liked_count": 1208,
+          "collected_count": 446,
+          "comment_count": 29,
+          "shared_count": 9,
+          "published_at": "2026-05-11 20:57:51"
+        },
+        {
+          "note_id": "6a8be1****0c62",
+          "title": "你们争吧！我直接四块换着用皮肤也没脾气",
+          "excerpt": "夏天到底是谁在出门？？化妆一小时出门五分钟，T区直接变反光板，照镜子都想把脸卸了重来。熬到晚上回家更崩溃，底妆又灰又暗沉，脸上粉痕一块块的，真的会谢。为了治这个我直接搞了四块蜜粉回来换着用。。花知晓、香奈儿、NARS、MAC全怼脸上试， 花知晓粉质真的绝，像薄雾一样，摸起来完全没有颗粒感。用粉扑按压上脸，油光瞬间收干净…",
+          "note_type": "normal",
+          "image_count": 5,
+          "liked_count": 1207,
+          "collected_count": 398,
+          "comment_count": 121,
+          "shared_count": 5,
+          "published_at": "2026-08-27 10:14:24"
+        },
+        {
+          "note_id": "6a9a92****2d8e",
+          "title": "不允许任何人忤逆！油敏痘嫩肤神器",
+          "excerpt": "换季脆皮的日常.....前一晚熬了个大夜，第二天下巴闭口颗粒痘痘准时来报到，两颊泛红也跟着凑热闹，整张脸像在轮流罢工。上次去试妆，化妆师看我状态不太行，顺手让我试了泊本姜黄素水乳，我就这样一直用到现在。水是很清透的那种，拍上去很快就吃进去了，乳也不厚，抹开是软软的哑光感，不会糊脸。味道也很淡，属于很日常、很安心的类型，…",
+          "note_type": "normal",
+          "image_count": 5,
+          "liked_count": 1198,
+          "collected_count": 370,
+          "comment_count": 79,
+          "shared_count": 6,
+          "published_at": "2026-09-06 10:55:43"
+        },
+        {
+          "note_id": "6a5468****13c0",
+          "title": "拒绝闷痒！这片会呼吸的云完全敏敏女孩救星",
+          "excerpt": "敏敏女孩来月经本来就难受，一个不注意就会被磨得红红痒痒，到了夏天更是受罪，本来天气就闷热，下面再垫个厚重不透气的东西，一出汗走两步路就疯狂摩擦，又闷又痒简直想原地爆炸！！要鼠了谁懂...... 最近实在受不了了，看了超多自来水推荐，入了一包自由点有机棉卫生巾，用完我真的只能说相见恨晚…… 换上的瞬间，就像是给下面垫了一…",
+          "note_type": "normal",
+          "image_count": 7,
+          "liked_count": 1194,
+          "collected_count": 414,
+          "comment_count": 177,
+          "shared_count": 12,
+          "published_at": "2026-07-13 15:23:55"
+        },
+        {
+          "note_id": "6a3132****a628",
+          "title": "偷偷卷了一整个春天，终于敢穿小吊带了",
+          "excerpt": "前几天跟闺蜜一起去逛街试夏装，在试衣间看着镜子里的自己真的疯狂叹气。光顾着卷脸上的护肤，一脱衣服才发现身体底子太拖后腿了，前胸后背时不时冒点小红痘，身上摸起来也粗糙暗沉，再好看的吊带短裤都穿不出质感。眼看着夏天就要来了，想要把皮肤养出那种发光的缎子感，日常的洗护是真的得狠下功夫升个级了，这阵子我干脆把洗澡的家伙什换成了…",
+          "note_type": "normal",
+          "image_count": 5,
+          "liked_count": 1190,
+          "collected_count": 410,
+          "comment_count": 29,
+          "shared_count": 5,
+          "published_at": "2026-06-16 20:28:08"
+        },
+        {
+          "note_id": "6a2bda****5280",
+          "title": "这就是黑头闭口一锅端的韩国oliveyoung神水",
+          "excerpt": "鼻头那一片黑点点，挤了长长了挤，每次照镜子都烦得要死。。下巴和额头口也摸起来像砂纸，有时候化妆卡粉卡到想卸妆重来！刷ins想学点手法，就看到很多韩妹在推ilso这个黑头导出液和闭口水，说是oliveyoung的爆款。本着刷到就码住，码住就尝试的心理，我就一起入了。 实际效果也没有辜负我！！这个蓝色的黑头导出液用起来真的…",
+          "note_type": "normal",
+          "image_count": 6,
+          "liked_count": 1187,
+          "collected_count": 441,
+          "comment_count": 66,
+          "shared_count": 28,
+          "published_at": "2026-06-15 11:12:50"
+        },
+        {
+          "note_id": "6a8045****7d03",
+          "title": "听我的！不跑线下28天涂出韩女同款透亮脸蛋",
+          "excerpt": "摊牌了！早两年我的脸还能打，全靠按点儿在美美院打biubiu撑着，出来那张脸又嫩又亮，自个儿照着都舒心 后来工作直接把我整个人掏空了，出差跟赶鸭子似的连轴转，项目也断了 有一天早上洗完脸瞅了眼镜子，我当场石化 脸干得跟旱地似的，暗沉发黄就算了，两颊的肉明显往下坠，垮得很明显 直到前一阵被一起biu的诡秘追着安利了这瓶A…",
+          "note_type": "normal",
+          "image_count": 3,
+          "liked_count": 1186,
+          "collected_count": 373,
+          "comment_count": 81,
+          "shared_count": 6,
+          "published_at": "2026-08-17 20:01:16"
+        }
+      ]
+    },
+    {
+      "id": "note-comments",
+      "name": "笔记评论树样本",
+      "subtitle": "Comment & Sub-Comment Tree",
+      "description": "单篇高互动笔记的 196 条一级评论中抽样 25 条，展示评论文本、IP 属地、点赞与子评论展开结构。",
+      "sourceTotalCount": 196,
+      "sampleCount": 25,
+      "capturedAt": "2026-09-21",
+      "primaryColumns": [
+        "comment_id",
+        "user_masked",
+        "ip_location",
+        "content",
+        "like_count",
+        "sub_comment_count",
+        "created_at"
+      ],
+      "schema": [
+        {
+          "name": "comment_id",
+          "type": "string",
+          "description": "脱敏评论 ID",
+          "fillRate": 100,
+          "example": "6a850c****c5ae",
+          "primary": true
+        },
+        {
+          "name": "note_id",
+          "type": "string",
+          "description": "所属脱敏笔记 ID",
+          "fillRate": 100,
+          "example": "6a82b7****e678",
+          "primary": false
+        },
+        {
+          "name": "user_masked",
+          "type": "string",
+          "description": "脱敏评论用户昵称",
+          "fillRate": 100,
+          "example": "财***✨",
+          "primary": true
+        },
+        {
+          "name": "ip_location",
+          "type": "string",
+          "description": "评论者 IP 属地",
+          "fillRate": 100,
+          "example": "河北",
+          "primary": true
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "description": "评论正文内容",
+          "fillRate": 100,
+          "example": "毛戈平羽翼气垫",
+          "primary": true
+        },
+        {
+          "name": "like_count",
+          "type": "number",
+          "description": "评论获赞数",
+          "fillRate": 100,
+          "example": "8",
+          "primary": true
+        },
+        {
+          "name": "sub_comment_count",
+          "type": "number",
+          "description": "二级回复总数",
+          "fillRate": 100,
+          "example": "1",
+          "primary": true
+        },
+        {
+          "name": "nested_loaded",
+          "type": "number",
+          "description": "内联已展开子评论条数",
+          "fillRate": 100,
+          "example": "1",
+          "primary": false
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "评论时间（UTC+8）",
+          "fillRate": 100,
+          "example": "2026-08-19 09:53:23",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "comment_id": "6a850c****c5ae",
+          "note_id": "6a82b7****e678",
+          "user_masked": "财***✨",
+          "ip_location": "河北",
+          "content": "毛戈平羽翼气垫",
+          "like_count": 8,
+          "sub_comment_count": 1,
+          "nested_loaded": 1,
+          "created_at": "2026-08-19 09:53:23"
+        },
+        {
+          "comment_id": "6a850d****c78f",
+          "note_id": "6a82b7****e678",
+          "user_masked": "M***6",
+          "ip_location": "北京",
+          "content": "个人感觉，黑羽翼比雅诗兰黛的气垫好用",
+          "like_count": 5,
+          "sub_comment_count": 4,
+          "nested_loaded": 1,
+          "created_at": "2026-08-19 09:57:04"
+        },
+        {
+          "comment_id": "6a852a****696c",
+          "note_id": "6a82b7****e678",
+          "user_masked": "豆***✨",
+          "ip_location": "浙江",
+          "content": "毛戈平羽翼气垫",
+          "like_count": 2,
+          "sub_comment_count": 0,
+          "nested_loaded": 0,
+          "created_at": "2026-08-19 12:00:21"
+        },
+        {
+          "comment_id": "6aa4f4****cfad",
+          "note_id": "6a82b7****e678",
+          "user_masked": "静*水",
+          "ip_location": "河北",
+          "content": "我就是油性皮肤，正好适合这款",
+          "like_count": 1,
+          "sub_comment_count": 3,
+          "nested_loaded": 1,
+          "created_at": "2026-09-12 14:44:16"
+        },
+        {
+          "comment_id": "6aa610****d848",
+          "note_id": "6a82b7****e678",
+          "user_masked": "便*",
+          "ip_location": "广东",
+          "content": "这个持妆真的能扛住夏天大太阳吗？最近正想换气垫[色色R][色色R][色色R]",
+          "like_count": 1,
+          "sub_comment_count": 1,
+          "nested_loaded": 1,
+          "created_at": "2026-09-13 10:55:32"
+        },
+        {
+          "comment_id": "6a9e1e****c202",
+          "note_id": "6a82b7****e678",
+          "user_masked": "夹**干",
+          "ip_location": "江苏",
+          "content": "借楼出毛戈平的702气垫粉底液，粉饼，唇釉，全新未拆，有购买记录，感兴趣私，可捆可拆",
+          "like_count": 1,
+          "sub_comment_count": 1,
+          "nested_loaded": 1,
+          "created_at": "2026-09-07 10:17:16"
+        },
+        {
+          "comment_id": "6aaa60****5272",
+          "note_id": "6a82b7****e678",
+          "user_masked": "等*",
+          "ip_location": "山东",
+          "content": "干皮还是避开吧，那会儿肯定绷得慌。",
+          "like_count": 1,
+          "sub_comment_count": 0,
+          "nested_loaded": 0,
+          "created_at": "2026-09-16 17:24:56"
+        },
+        {
+          "comment_id": "6a850b****54d4",
+          "note_id": "6a82b7****e678",
+          "user_masked": "愿*好",
+          "ip_location": "河北",
+          "content": "不错",
+          "like_count": 1,
+          "sub_comment_count": 0,
+          "nested_loaded": 0,
+          "created_at": "2026-08-19 09:47:27"
+        },
+        {
+          "comment_id": "6a8522****e221",
+          "note_id": "6a82b7****e678",
+          "user_masked": "小*凡",
+          "ip_location": "山东",
+          "content": "紧急！500份惊喜盒子限时掉落！ 惊喜派送｜毛戈平羽翼气垫限定版 正在掉落 「毛戈平羽翼气垫」东方底妆专研 🖤黑羽翼气垫 控油锁妆 整日持妆 🤍白羽翼气垫 净透无瑕 奢润持光 限定外壳更具精致质感 持妆、遮瑕与高级妆感一步到位~ 🌟500份毛戈平羽翼气垫惊喜盒子限时掉落 🎁掉落毛",
+          "like_count": 1,
+          "sub_comment_count": 0,
+          "nested_loaded": 0,
+          "created_at": "2026-08-19 11:25:02"
+        },
+        {
+          "comment_id": "6a8653****24b8",
+          "note_id": "6a82b7****e678",
+          "user_masked": "洛*芙",
+          "ip_location": "广东",
+          "content": "左上角的那款我都用完好几个了[害羞R]",
+          "like_count": 1,
+          "sub_comment_count": 0,
+          "nested_loaded": 0,
+          "created_at": "2026-08-20 09:06:52"
+        },
+        {
+          "comment_id": "6a857b****643e",
+          "note_id": "6a82b7****e678",
+          "user_masked": "吴***觉",
+          "ip_location": "河北",
+          "content": "毛戈平羽翼气垫",
+          "like_count": 1,
+          "sub_comment_count": 0,
+          "nested_loaded": 0,
+          "created_at": "2026-08-19 17:45:18"
+        },
+        {
+          "comment_id": "6a857b****83d0",
+          "note_id": "6a82b7****e678",
+          "user_masked": "吴***觉",
+          "ip_location": "河北",
+          "content": "毛戈平羽翼气垫",
+          "like_count": 1,
+          "sub_comment_count": 0,
+          "nested_loaded": 0,
+          "created_at": "2026-08-19 17:45:15"
+        },
+        {
+          "comment_id": "6a8558****def2",
+          "note_id": "6a82b7****e678",
+          "user_masked": "巧***🍫",
+          "ip_location": "陕西",
+          "content": "个人感觉，黑羽翼比雅诗兰黛的气垫好用",
+          "like_count": 1,
+          "sub_comment_count": 0,
+          "nested_loaded": 0,
+          "created_at": "2026-08-19 15:16:01"
+        },
+        {
+          "comment_id": "6a850e****a899",
+          "note_id": "6a82b7****e678",
+          "user_masked": "或***🍍",
+          "ip_location": "江苏",
+          "content": "毛戈平羽翼气垫",
+          "like_count": 1,
+          "sub_comment_count": 0,
+          "nested_loaded": 0,
+          "created_at": "2026-08-19 09:59:42"
+        },
+        {
+          "comment_id": "6a85ce****778f",
+          "note_id": "6a82b7****e678",
+          "user_masked": "青*",
+          "ip_location": "河南",
+          "content": "皮肤敏感也没问题吗？",
+          "like_count": 0,
+          "sub_comment_count": 3,
+          "nested_loaded": 1,
+          "created_at": "2026-08-19 23:40:08"
+        },
+        {
+          "comment_id": "6a9fc8****a6b1",
+          "note_id": "6a82b7****e678",
+          "user_masked": "慢*奏",
+          "ip_location": "陕西",
+          "content": "油皮的福音",
+          "like_count": 0,
+          "sub_comment_count": 2,
+          "nested_loaded": 1,
+          "created_at": "2026-09-08 16:32:37"
+        },
+        {
+          "comment_id": "6aa7c1****97c9",
+          "note_id": "6a82b7****e678",
+          "user_masked": "雨*",
+          "ip_location": "广东",
+          "content": "干皮秋冬会不会卡粉？",
+          "like_count": 0,
+          "sub_comment_count": 2,
+          "nested_loaded": 1,
+          "created_at": "2026-09-14 17:41:33"
+        },
+        {
+          "comment_id": "6a9989****8cfc",
+          "note_id": "6a82b7****e678",
+          "user_masked": "野*",
+          "ip_location": "安徽",
+          "content": "遮瑕效果怎么样？",
+          "like_count": 0,
+          "sub_comment_count": 2,
+          "nested_loaded": 1,
+          "created_at": "2026-09-03 22:52:52"
+        },
+        {
+          "comment_id": "6a9981****eb9e",
+          "note_id": "6a82b7****e678",
+          "user_masked": "红*片",
+          "ip_location": "江西",
+          "content": "油皮持妆久吗",
+          "like_count": 0,
+          "sub_comment_count": 2,
+          "nested_loaded": 1,
+          "created_at": "2026-09-03 22:17:25"
+        },
+        {
+          "comment_id": "6a866b****db07",
+          "note_id": "6a82b7****e678",
+          "user_masked": "亦*",
+          "ip_location": "广东",
+          "content": "早八可以多躺一会了[黄金薯R]",
+          "like_count": 0,
+          "sub_comment_count": 1,
+          "nested_loaded": 1,
+          "created_at": "2026-08-20 10:51:13"
+        },
+        {
+          "comment_id": "6a85d1****afd1",
+          "note_id": "6a82b7****e678",
+          "user_masked": "不***💰",
+          "ip_location": "宁夏",
+          "content": "会容易卡粉嘛",
+          "like_count": 0,
+          "sub_comment_count": 1,
+          "nested_loaded": 1,
+          "created_at": "2026-08-19 23:54:47"
+        },
+        {
+          "comment_id": "6aa923****c3aa",
+          "note_id": "6a82b7****e678",
+          "user_masked": "甜*圈",
+          "ip_location": "湖北",
+          "content": "干皮用这款气垫合适吗",
+          "like_count": 0,
+          "sub_comment_count": 1,
+          "nested_loaded": 1,
+          "created_at": "2026-09-15 18:53:00"
+        },
+        {
+          "comment_id": "6aa634****752f",
+          "note_id": "6a82b7****e678",
+          "user_masked": "惊*",
+          "ip_location": "河南",
+          "content": "这个持妆效果好吗",
+          "like_count": 0,
+          "sub_comment_count": 1,
+          "nested_loaded": 1,
+          "created_at": "2026-09-13 13:29:27"
+        },
+        {
+          "comment_id": "6a9c2a****03ce",
+          "note_id": "6a82b7****e678",
+          "user_masked": "小**恩",
+          "ip_location": "广东",
+          "content": "遮瑕效果怎么样",
+          "like_count": 0,
+          "sub_comment_count": 1,
+          "nested_loaded": 1,
+          "created_at": "2026-09-05 22:44:15"
+        },
+        {
+          "comment_id": "6a9a16****8bf3",
+          "note_id": "6a82b7****e678",
+          "user_masked": "一**忧",
+          "ip_location": "河北",
+          "content": "气垫遮瑕好吗？服帖性好吗",
+          "like_count": 0,
+          "sub_comment_count": 1,
+          "nested_loaded": 1,
+          "created_at": "2026-09-04 08:54:11"
+        }
+      ]
+    }
+  ],
+  "platform": "web"
+}

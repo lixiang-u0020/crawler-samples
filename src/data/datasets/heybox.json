@@ -1,0 +1,739 @@
+{
+  "slug": "heybox",
+  "name": "小黑盒",
+  "englishName": "Heybox iOS",
+  "platform": "ios",
+  "category": "游戏社区",
+  "domainLabel": "ios · api.xiaoheihe.cn",
+  "summary": "iOS 客户端游戏商城与比价接口采样，包含 40 个 Steam 地区折算价格、历史价格节点与商城发货规格 SKU。",
+  "highlights": [
+    "覆盖跨区比价、史低历史与发货 SKU 结构",
+    "已移除请求签名及本地钱包字段"
+  ],
+  "tags": [
+    "iOS",
+    "游戏比价"
+  ],
+  "updatedAt": "2026-12-05",
+  "datasets": [
+    {
+      "id": "region-prices",
+      "name": "Steam 跨区价格对比",
+      "subtitle": "Regional Prices (40 Regions)",
+      "description": "单款游戏标准版在全球 40 个 Steam 地区的折算人民币价格与折扣快照。",
+      "sourceTotalCount": 40,
+      "sampleCount": 40,
+      "capturedAt": "2026-12-05",
+      "primaryColumns": [
+        "region_name",
+        "currency_code",
+        "current_cny",
+        "initial_cny",
+        "discount_pct",
+        "is_lowest",
+        "has_history"
+      ],
+      "schema": [
+        {
+          "name": "region_name",
+          "type": "string",
+          "description": "国家/地区名称",
+          "fillRate": 100,
+          "example": "中国",
+          "primary": true
+        },
+        {
+          "name": "currency_code",
+          "type": "string",
+          "description": "币种代码",
+          "fillRate": 100,
+          "example": "cn",
+          "primary": true
+        },
+        {
+          "name": "current_cny",
+          "type": "number",
+          "description": "当前折算价（元）",
+          "fillRate": 100,
+          "example": "55.0",
+          "primary": true
+        },
+        {
+          "name": "initial_cny",
+          "type": "number",
+          "description": "原价折算（元）",
+          "fillRate": 100,
+          "example": "55.0",
+          "primary": true
+        },
+        {
+          "name": "discount_pct",
+          "type": "number",
+          "description": "折扣百分比（%）",
+          "fillRate": 100,
+          "example": "0",
+          "primary": true
+        },
+        {
+          "name": "is_lowest",
+          "type": "boolean",
+          "description": "是否当前史低",
+          "fillRate": 100,
+          "example": "False",
+          "primary": true
+        },
+        {
+          "name": "has_history",
+          "type": "boolean",
+          "description": "是否有历史价格记录",
+          "fillRate": 100,
+          "example": "True",
+          "primary": true
+        },
+        {
+          "name": "deadline_date",
+          "type": "string",
+          "description": "促销截止日期",
+          "fillRate": 100,
+          "example": "—",
+          "primary": false
+        }
+      ],
+      "records": [
+        {
+          "region_name": "中国",
+          "currency_code": "cn",
+          "current_cny": 55.0,
+          "initial_cny": 55.0,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": true,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "南非",
+          "currency_code": "za",
+          "current_cny": 38.2,
+          "initial_cny": 38.2,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "俄罗斯",
+          "currency_code": "ru",
+          "current_cny": 39.9,
+          "initial_cny": 39.9,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "哈萨克斯坦",
+          "currency_code": "kz",
+          "current_cny": 43.7,
+          "initial_cny": 43.7,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "乌克兰",
+          "currency_code": "ua",
+          "current_cny": 44.3,
+          "initial_cny": 44.3,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "巴西",
+          "currency_code": "br",
+          "current_cny": 47.4,
+          "initial_cny": 52.6,
+          "discount_pct": 10,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "马来西亚",
+          "currency_code": "my",
+          "current_cny": 47.8,
+          "initial_cny": 47.8,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "越南",
+          "currency_code": "vn",
+          "current_cny": 48.6,
+          "initial_cny": 48.6,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "菲律宾",
+          "currency_code": "ph",
+          "current_cny": 48.8,
+          "initial_cny": 48.8,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "哥伦比亚",
+          "currency_code": "co",
+          "current_cny": 51.3,
+          "initial_cny": 51.3,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "智利",
+          "currency_code": "cl",
+          "current_cny": 51.6,
+          "initial_cny": 51.6,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "泰国",
+          "currency_code": "th",
+          "current_cny": 53.0,
+          "initial_cny": 53.0,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "阿塞拜疆",
+          "currency_code": "az",
+          "current_cny": 53.3,
+          "initial_cny": 53.3,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "中国香港",
+          "currency_code": "hk",
+          "current_cny": 53.6,
+          "initial_cny": 59.6,
+          "discount_pct": 10,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "秘鲁",
+          "currency_code": "pe",
+          "current_cny": 53.7,
+          "initial_cny": 53.7,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "印度尼西亚",
+          "currency_code": "id",
+          "current_cny": 54.4,
+          "initial_cny": 54.4,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "中国台湾",
+          "currency_code": "tw",
+          "current_cny": 56.3,
+          "initial_cny": 56.3,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "印度",
+          "currency_code": "in",
+          "current_cny": 57.3,
+          "initial_cny": 57.3,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "乌拉圭",
+          "currency_code": "uy",
+          "current_cny": 58.6,
+          "initial_cny": 58.6,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "阿根廷",
+          "currency_code": "ar",
+          "current_cny": 60.0,
+          "initial_cny": 60.0,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "土耳其",
+          "currency_code": "tr",
+          "current_cny": 60.0,
+          "initial_cny": 60.0,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "墨西哥",
+          "currency_code": "mx",
+          "current_cny": 64.1,
+          "initial_cny": 64.1,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "沙特阿拉伯",
+          "currency_code": "sa",
+          "current_cny": 71.0,
+          "initial_cny": 71.0,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "波兰",
+          "currency_code": "pl",
+          "current_cny": 81.2,
+          "initial_cny": 81.2,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "哥斯达黎加",
+          "currency_code": "cr",
+          "current_cny": 82.2,
+          "initial_cny": 82.2,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "卡塔尔",
+          "currency_code": "qa",
+          "current_cny": 82.4,
+          "initial_cny": 82.4,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "日本",
+          "currency_code": "jp",
+          "current_cny": 83.0,
+          "initial_cny": 83.0,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "阿联酋",
+          "currency_code": "ae",
+          "current_cny": 85.4,
+          "initial_cny": 85.4,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "科威特",
+          "currency_code": "kw",
+          "current_cny": 85.6,
+          "initial_cny": 85.6,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "新加坡",
+          "currency_code": "sg",
+          "current_cny": 97.8,
+          "initial_cny": 97.8,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "韩国",
+          "currency_code": "kr",
+          "current_cny": 100.8,
+          "initial_cny": 100.8,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "新西兰",
+          "currency_code": "nz",
+          "current_cny": 107.6,
+          "initial_cny": 107.6,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "澳大利亚",
+          "currency_code": "au",
+          "current_cny": 109.8,
+          "initial_cny": 109.8,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "加拿大",
+          "currency_code": "ca",
+          "current_cny": 117.1,
+          "initial_cny": 117.1,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "美国",
+          "currency_code": "us",
+          "current_cny": 120.0,
+          "initial_cny": 133.4,
+          "discount_pct": 10,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "挪威",
+          "currency_code": "no",
+          "current_cny": 133.8,
+          "initial_cny": 133.8,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "以色列",
+          "currency_code": "il",
+          "current_cny": 137.8,
+          "initial_cny": 137.8,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "欧盟",
+          "currency_code": "eu",
+          "current_cny": 144.5,
+          "initial_cny": 144.5,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "英国",
+          "currency_code": "uk",
+          "current_cny": 147.2,
+          "initial_cny": 147.2,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        },
+        {
+          "region_name": "瑞士",
+          "currency_code": "ch",
+          "current_cny": 148.7,
+          "initial_cny": 148.7,
+          "discount_pct": 0,
+          "is_lowest": false,
+          "has_history": false,
+          "deadline_date": "—"
+        }
+      ]
+    },
+    {
+      "id": "price-history",
+      "name": "价格变动与史低",
+      "subtitle": "Price History Nodes",
+      "description": "游戏历史调价节点（含史低价格 49.5 元、-10% 折扣标识）。",
+      "sourceTotalCount": 3,
+      "sampleCount": 3,
+      "capturedAt": "2026-12-05",
+      "primaryColumns": [
+        "date",
+        "price",
+        "rmb_price",
+        "currency",
+        "discount_pct",
+        "is_all_time_low"
+      ],
+      "schema": [
+        {
+          "name": "date",
+          "type": "datetime",
+          "description": "价格记录日期",
+          "fillRate": 100,
+          "example": "2026-10-28",
+          "primary": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "description": "原币种价格",
+          "fillRate": 100,
+          "example": "49.5",
+          "primary": true
+        },
+        {
+          "name": "rmb_price",
+          "type": "number",
+          "description": "人民币折算价",
+          "fillRate": 100,
+          "example": "49.5",
+          "primary": true
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "币种",
+          "fillRate": 100,
+          "example": "CNY",
+          "primary": true
+        },
+        {
+          "name": "discount_pct",
+          "type": "number",
+          "description": "折扣力度（%）",
+          "fillRate": 100,
+          "example": "10",
+          "primary": true
+        },
+        {
+          "name": "is_all_time_low",
+          "type": "boolean",
+          "description": "是否历史最低",
+          "fillRate": 100,
+          "example": "True",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "date": "2026-10-28",
+          "price": 49.5,
+          "rmb_price": 49.5,
+          "currency": "CNY",
+          "discount_pct": 10,
+          "is_all_time_low": true
+        },
+        {
+          "date": "2026-11-12",
+          "price": 55.0,
+          "rmb_price": 55.0,
+          "currency": "CNY",
+          "discount_pct": 0,
+          "is_all_time_low": false
+        },
+        {
+          "date": "2026-12-05",
+          "price": 55.0,
+          "rmb_price": 55.0,
+          "currency": "CNY",
+          "discount_pct": 0,
+          "is_all_time_low": false
+        }
+      ]
+    },
+    {
+      "id": "mall-skus",
+      "name": "商城发货 SKU",
+      "subtitle": "Mall Purchase SKUs",
+      "description": "商城购买页版本与发货方式（CDKEY / 礼品卡）定价及盒币换算规格。",
+      "sourceTotalCount": 2,
+      "sampleCount": 2,
+      "capturedAt": "2026-12-05",
+      "primaryColumns": [
+        "edition",
+        "delivery_type",
+        "platform",
+        "current_price",
+        "cost_coin",
+        "sale_state"
+      ],
+      "schema": [
+        {
+          "name": "edition",
+          "type": "string",
+          "description": "商品版本",
+          "fillRate": 100,
+          "example": "标准版",
+          "primary": true
+        },
+        {
+          "name": "delivery_type",
+          "type": "string",
+          "description": "发货方式",
+          "fillRate": 100,
+          "example": "CDKEY",
+          "primary": true
+        },
+        {
+          "name": "platform",
+          "type": "enum",
+          "description": "激活平台",
+          "fillRate": 100,
+          "example": "steam",
+          "primary": true
+        },
+        {
+          "name": "current_price",
+          "type": "number",
+          "description": "当前售价（元）",
+          "fillRate": 100,
+          "example": "55.0",
+          "primary": true
+        },
+        {
+          "name": "initial_price",
+          "type": "number",
+          "description": "参考原价（元）",
+          "fillRate": 100,
+          "example": "55.0",
+          "primary": false
+        },
+        {
+          "name": "cost_coin",
+          "type": "number",
+          "description": "对应盒币数",
+          "fillRate": 100,
+          "example": "55000",
+          "primary": true
+        },
+        {
+          "name": "sale_state",
+          "type": "number",
+          "description": "在售状态码",
+          "fillRate": 100,
+          "example": "0",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "edition": "标准版",
+          "delivery_type": "CDKEY",
+          "platform": "steam",
+          "current_price": 55.0,
+          "initial_price": 55.0,
+          "cost_coin": 55000,
+          "sale_state": 0
+        },
+        {
+          "edition": "标准版",
+          "delivery_type": "CDKEY礼品卡",
+          "platform": "steam",
+          "current_price": 55.0,
+          "initial_price": 55.0,
+          "cost_coin": 55000,
+          "sale_state": 0
+        }
+      ]
+    },
+    {
+      "id": "search-entities",
+      "name": "综合检索条目",
+      "subtitle": "Search Entities",
+      "description": "综合检索结果页提取的非空话题与工具条目（示例关键词：绝区零）。",
+      "sourceTotalCount": 3,
+      "sampleCount": 3,
+      "capturedAt": "2026-12-04",
+      "primaryColumns": [
+        "item_type",
+        "name"
+      ],
+      "schema": [
+        {
+          "name": "item_type",
+          "type": "enum",
+          "description": "结果卡片类型",
+          "fillRate": 100,
+          "example": "topic",
+          "primary": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "条目名称",
+          "fillRate": 100,
+          "example": "绝区零",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "item_type": "topic",
+          "name": "绝区零"
+        },
+        {
+          "item_type": "tool",
+          "name": "绝区零抽卡分析"
+        },
+        {
+          "item_type": "tool",
+          "name": "绝区零梯度图"
+        }
+      ]
+    }
+  ]
+}

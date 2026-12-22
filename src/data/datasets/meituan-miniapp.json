@@ -1,0 +1,1371 @@
+{
+  "slug": "meituan-miniapp",
+  "name": "美团小程序",
+  "englishName": "Meituan Mini Program",
+  "platform": "miniapp",
+  "category": "本地生活",
+  "domainLabel": "wechat-miniapp · mt",
+  "summary": "微信小程序端多业务线采样：覆盖外卖/到店门店搜索、单店菜单 SKU、用户评价、推荐菜以及闪购/买药检索结果。",
+  "highlights": [
+    "横跨搜索、外卖菜单、评价、闪购、买药 5 类场景",
+    "清洗富文本标签与冗余广告参数"
+  ],
+  "tags": [
+    "小程序",
+    "本地生活"
+  ],
+  "updatedAt": "2026-11-06",
+  "datasets": [
+    {
+      "id": "poi-search",
+      "name": "门店搜索列表",
+      "subtitle": "POI Search Feed",
+      "description": "合并「火锅」「奶茶」双关键词门店搜索结果，包含评分、月售、配送时长与距离。",
+      "sourceTotalCount": 78,
+      "sampleCount": 14,
+      "capturedAt": "2026-11-04",
+      "primaryColumns": [
+        "keyword",
+        "name",
+        "channel",
+        "score",
+        "sales_label",
+        "delivery_time",
+        "distance"
+      ],
+      "schema": [
+        {
+          "name": "keyword",
+          "type": "enum",
+          "description": "检索关键词",
+          "fillRate": 100,
+          "example": "火锅",
+          "primary": true
+        },
+        {
+          "name": "poi_id",
+          "type": "string",
+          "description": "脱敏门店 ID",
+          "fillRate": 100,
+          "example": "20986887",
+          "primary": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "门店名称",
+          "fillRate": 100,
+          "example": "海底捞·下饭火锅菜（南海意库店）",
+          "primary": true
+        },
+        {
+          "name": "channel",
+          "type": "enum",
+          "description": "业务渠道（外卖/到店）",
+          "fillRate": 100,
+          "example": "外卖",
+          "primary": true
+        },
+        {
+          "name": "score",
+          "type": "number",
+          "description": "店铺评分",
+          "fillRate": 100,
+          "example": "4.5",
+          "primary": true
+        },
+        {
+          "name": "sales_label",
+          "type": "string",
+          "description": "月售文案",
+          "fillRate": 100,
+          "example": "月售2000+",
+          "primary": true
+        },
+        {
+          "name": "delivery_time",
+          "type": "string",
+          "description": "预计配送时长",
+          "fillRate": 100,
+          "example": "25分钟",
+          "primary": true
+        },
+        {
+          "name": "distance",
+          "type": "string",
+          "description": "距离定位点",
+          "fillRate": 100,
+          "example": "2.3km",
+          "primary": true
+        },
+        {
+          "name": "highlights",
+          "type": "string",
+          "description": "门店标签摘要",
+          "fillRate": 100,
+          "example": "大众点评高分店铺 / 门店上新 / 刚刚有用户看过",
+          "primary": false
+        }
+      ],
+      "records": [
+        {
+          "keyword": "火锅",
+          "poi_id": "20986887",
+          "name": "海底捞·下饭火锅菜（南海意库店）",
+          "channel": "外卖",
+          "score": 4.5,
+          "sales_label": "月售2000+",
+          "delivery_time": "25分钟",
+          "distance": "2.3km",
+          "highlights": "大众点评高分店铺 / 门店上新 / 刚刚有用户看过"
+        },
+        {
+          "keyword": "火锅",
+          "poi_id": "102****879",
+          "name": "妙妙蜀道叁冒菜馆（蛇口店）",
+          "channel": "外卖",
+          "score": 4.7,
+          "sales_label": "月售3000+",
+          "delivery_time": "30分钟",
+          "distance": "3.2km",
+          "highlights": "刚刚有用户看过 / 门店上新 / 大众点评高分店铺"
+        },
+        {
+          "keyword": "火锅",
+          "poi_id": "153****272",
+          "name": "海底捞·下饭火锅菜(宝能太古城店)",
+          "channel": "外卖",
+          "score": 4.5,
+          "sales_label": "月售3000+",
+          "delivery_time": "35分钟",
+          "distance": "5.6km",
+          "highlights": "门店上新 / 刚刚有用户看过 / 大众点评高分店铺"
+        },
+        {
+          "keyword": "火锅",
+          "poi_id": "861****278",
+          "name": "八合里潮汕鲜牛肉火锅(深圳海上世界店)",
+          "channel": "到店",
+          "score": 4.8,
+          "sales_label": "—",
+          "delivery_time": "—",
+          "distance": "1.3km",
+          "highlights": "海上世界美食人气榜 / 消费人数9999+"
+        },
+        {
+          "keyword": "火锅",
+          "poi_id": "565****799",
+          "name": "冯校长老火锅(海上世界店)",
+          "channel": "到店",
+          "score": 4.5,
+          "sales_label": "—",
+          "delivery_time": "—",
+          "distance": "1.3km",
+          "highlights": "消费人数9999+"
+        },
+        {
+          "keyword": "火锅",
+          "poi_id": "778****829",
+          "name": "嘎儿香东北烧烤·铜火锅·大型团建包房(南油店)",
+          "channel": "到店",
+          "score": 4.8,
+          "sales_label": "—",
+          "delivery_time": "—",
+          "distance": "4.6km",
+          "highlights": "南油火锅回头客榜第6名 / 有包间 / 消费人数2千+"
+        },
+        {
+          "keyword": "火锅",
+          "poi_id": "101****673",
+          "name": "九门寨石锅鱼·美蛙鱼·重庆江湖菜(南油店)",
+          "channel": "到店",
+          "score": 4.6,
+          "sales_label": "—",
+          "delivery_time": "—",
+          "distance": "4.6km",
+          "highlights": "南山区鱼火锅回头客榜第7名 / 有包间"
+        },
+        {
+          "keyword": "奶茶",
+          "poi_id": "11634089",
+          "name": "茶百道(深圳之眼24h店)",
+          "channel": "外卖",
+          "score": 4.5,
+          "sales_label": "月售3000+",
+          "delivery_time": "25分钟",
+          "distance": "1.7km",
+          "highlights": "刚刚有用户看过 / 大众点评高分店铺 / 门店上新"
+        },
+        {
+          "keyword": "奶茶",
+          "poi_id": "28917855",
+          "name": "爷爷不泡茶（深圳中心书城24h店）",
+          "channel": "外卖",
+          "score": 4.7,
+          "sales_label": "月售6000+",
+          "delivery_time": "15分钟",
+          "distance": "1.2km",
+          "highlights": "福田中心-市民中心奶茶人气榜第1 / 奶茶热门店铺 / 门店上新"
+        },
+        {
+          "keyword": "奶茶",
+          "poi_id": "195****848",
+          "name": "鄰里·手打柠檬茶(坭岗步行街店)",
+          "channel": "外卖",
+          "score": 4.8,
+          "sales_label": "月售700+",
+          "delivery_time": "45分钟",
+          "distance": "6.5km",
+          "highlights": "“清爽解腻” / 最近24小时192人下单 / 最近3小时42人下单"
+        },
+        {
+          "keyword": "奶茶",
+          "poi_id": "104****797",
+          "name": "蜜雪冰城(景田岁宝店)",
+          "channel": "到店",
+          "score": 3.7,
+          "sales_label": "—",
+          "delivery_time": "—",
+          "distance": "1.2km",
+          "highlights": "店内提供奥利奥奶茶 / 消费人数2千+"
+        },
+        {
+          "keyword": "奶茶",
+          "poi_id": "25070104",
+          "name": "1点点（深圳之眼店）",
+          "channel": "外卖",
+          "score": 4.7,
+          "sales_label": "月售1000+",
+          "delivery_time": "15分钟",
+          "distance": "1.1km",
+          "highlights": "福田中心-岗厦奶茶好评榜第1名 / 大众点评高分店铺 / 门店上新"
+        },
+        {
+          "keyword": "奶茶",
+          "poi_id": "24152935",
+          "name": "茶百道（连城新天地店）",
+          "channel": "外卖",
+          "score": 4.5,
+          "sales_label": "月售1000+",
+          "delivery_time": "25分钟",
+          "distance": "2.4km",
+          "highlights": "“物有所值” / 门店上新 / 点评收录5年"
+        },
+        {
+          "keyword": "奶茶",
+          "poi_id": "161****347",
+          "name": "沪上阿姨·精选茶饮(佐阾虹湾店)",
+          "channel": "外卖",
+          "score": 4.7,
+          "sales_label": "月售2000+",
+          "delivery_time": "30分钟",
+          "distance": "3.7km",
+          "highlights": "门店上新 / 大众点评高分店铺 / 刚刚有用户看过"
+        }
+      ]
+    },
+    {
+      "id": "menu-skus",
+      "name": "门店菜品 SKU",
+      "subtitle": "Store Menu Products",
+      "description": "从门店 13 个菜单分类的 dynamic_spus 中提取 30 条去重菜品与套餐。",
+      "sourceTotalCount": 46,
+      "sampleCount": 30,
+      "capturedAt": "2026-11-05",
+      "primaryColumns": [
+        "category",
+        "name",
+        "min_price",
+        "unit",
+        "month_saled",
+        "description"
+      ],
+      "schema": [
+        {
+          "name": "spu_id",
+          "type": "string",
+          "description": "脱敏商品 SPU ID",
+          "fillRate": 100,
+          "example": "1816****9672",
+          "primary": false
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "description": "所属菜单分类",
+          "fillRate": 100,
+          "example": "神抢手",
+          "primary": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "菜品/套餐名称",
+          "fillRate": 100,
+          "example": "爆款单人套餐",
+          "primary": true
+        },
+        {
+          "name": "min_price",
+          "type": "number",
+          "description": "起售价（元）",
+          "fillRate": 100,
+          "example": "28.5",
+          "primary": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "description": "份量单位",
+          "fillRate": 100,
+          "example": "1人份",
+          "primary": true
+        },
+        {
+          "name": "month_saled",
+          "type": "number",
+          "description": "月销量",
+          "fillRate": 100,
+          "example": "700",
+          "primary": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "菜品内容描述",
+          "fillRate": 100,
+          "example": "烤羔羊肉串（2串）+香辣豆皮（2串）+烤韭菜（2串）+葱香椒麻五花肉（2串）+烤…",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "spu_id": "1816****9672",
+          "category": "神抢手",
+          "name": "爆款单人套餐",
+          "min_price": 28.5,
+          "unit": "1人份",
+          "month_saled": 700,
+          "description": "烤羔羊肉串（2串）+香辣豆皮（2串）+烤韭菜（2串）+葱香椒麻五花肉（2串）+烤肥牛（2串）"
+        },
+        {
+          "spu_id": "2740****8079",
+          "category": "神抢手",
+          "name": "尝鲜随心选套餐（肉串+素菜）",
+          "min_price": 55.8,
+          "unit": "1人份",
+          "month_saled": 100,
+          "description": "从四款人气荤串中任选两款，搭配一份清爽素串，再配上一盘锅气十足的炒米粉，一人食或两人分享都刚刚好"
+        },
+        {
+          "spu_id": "2840****6799",
+          "category": "神抢手",
+          "name": "双人随心选套餐（肉串+素菜）",
+          "min_price": 80.8,
+          "unit": "2人份",
+          "month_saled": 42,
+          "description": "随心选套餐"
+        },
+        {
+          "spu_id": "2839****6840",
+          "category": "神抢手",
+          "name": "多人随心选套餐（肉串+素菜）",
+          "min_price": 118.8,
+          "unit": "3人份",
+          "month_saled": 11,
+          "description": "多人随心选搭配套餐"
+        },
+        {
+          "spu_id": "1005****2347",
+          "category": "推荐",
+          "name": "招牌烤鸡翼（1串）",
+          "min_price": 13.8,
+          "unit": "1串",
+          "month_saled": 1000,
+          "description": "回味鸡吃过吗，点一个你会意犹未尽"
+        },
+        {
+          "spu_id": "1005****6288",
+          "category": "推荐",
+          "name": "烤澳洲肥牛（4串）",
+          "min_price": 24.8,
+          "unit": "4串",
+          "month_saled": 600,
+          "description": "肥瘦相间，舍我其谁"
+        },
+        {
+          "spu_id": "1005****6284",
+          "category": "推荐",
+          "name": "探唐鸡脆骨（4串）",
+          "min_price": 23.8,
+          "unit": "4串",
+          "month_saled": 800,
+          "description": "鸡的精华！喝酒你怎么能少得了我呢"
+        },
+        {
+          "spu_id": "1005****6285",
+          "category": "推荐",
+          "name": "挂糊羊肉串(4串）",
+          "min_price": 23.8,
+          "unit": "4串",
+          "month_saled": 600,
+          "description": "咩~~~"
+        },
+        {
+          "spu_id": "1005****9400",
+          "category": "推荐",
+          "name": "蒜蓉烤茄子（1份）",
+          "min_price": 15.8,
+          "unit": "1个",
+          "month_saled": 400,
+          "description": "肥嘟嘟的茄子，夹杂着蒜蓉的香气"
+        },
+        {
+          "spu_id": "1005****9518",
+          "category": "推荐",
+          "name": "三丝火腿炒米粉",
+          "min_price": 21.8,
+          "unit": "1碗",
+          "month_saled": 1000,
+          "description": "1份"
+        },
+        {
+          "spu_id": "1005****0526",
+          "category": "推荐",
+          "name": "烤乳山生蚝（4只）",
+          "min_price": 38.6,
+          "unit": "4个",
+          "month_saled": 600,
+          "description": "男人的加油站"
+        },
+        {
+          "spu_id": "1005****0326",
+          "category": "推荐",
+          "name": "葱香椒麻五花肉（4串）",
+          "min_price": 19.8,
+          "unit": "4串",
+          "month_saled": 600,
+          "description": "奥尔良口味，少女的喜爱"
+        },
+        {
+          "spu_id": "1005****9401",
+          "category": "推荐",
+          "name": "蒜蓉豆皮（2串）",
+          "min_price": 10.8,
+          "unit": "2串",
+          "month_saled": 600,
+          "description": "一口下去，带着蒜蓉的芳香，没错，就是这个味"
+        },
+        {
+          "spu_id": "1005****6283",
+          "category": "推荐",
+          "name": "香辣烤猪蹄（160克）",
+          "min_price": 25.8,
+          "unit": "1个",
+          "month_saled": 300,
+          "description": "我觉得我不需要介绍，我的名字就是招牌"
+        },
+        {
+          "spu_id": "1005****0080",
+          "category": "推荐",
+          "name": "香辣烤鱼(巴沙鱼)",
+          "min_price": 88.0,
+          "unit": "约2斤",
+          "month_saled": 35,
+          "description": "香辣可口！"
+        },
+        {
+          "spu_id": "1005****2343",
+          "category": "推荐",
+          "name": "沈阳甜鸡架",
+          "min_price": 18.8,
+          "unit": "约300克",
+          "month_saled": 100,
+          "description": "原料300克"
+        },
+        {
+          "spu_id": "1005****6289",
+          "category": "推荐",
+          "name": "奥尔良烤中翅（1串）",
+          "min_price": 14.8,
+          "unit": "1串",
+          "month_saled": 400,
+          "description": "姑娘们都喜欢把我放朋友圈显摆，嘿嘿"
+        },
+        {
+          "spu_id": "1005****0528",
+          "category": "推荐",
+          "name": "蒜香烤扇贝(蒜蓉6只)",
+          "min_price": 31.8,
+          "unit": "6个",
+          "month_saled": 100,
+          "description": "新鲜的才美味"
+        },
+        {
+          "spu_id": "1005****6291",
+          "category": "推荐",
+          "name": "烤鸡肾（5串）",
+          "min_price": 19.8,
+          "unit": "5串",
+          "month_saled": 100,
+          "description": "喜欢我脆脆的感觉"
+        },
+        {
+          "spu_id": "1005****0527",
+          "category": "推荐",
+          "name": "香辣炒田螺（会上瘾那种）",
+          "min_price": 26.8,
+          "unit": "约7两",
+          "month_saled": 300,
+          "description": "不能吃辣者勿点，不可以做免辣哦"
+        },
+        {
+          "spu_id": "1005****0521",
+          "category": "推荐",
+          "name": "烤鲜鱿鱼须串(4串）",
+          "min_price": 27.8,
+          "unit": "4串",
+          "month_saled": 200,
+          "description": "就是那个味"
+        },
+        {
+          "spu_id": "1005****9405",
+          "category": "推荐",
+          "name": "烤玉米（甜甜哒）",
+          "min_price": 12.8,
+          "unit": "1个",
+          "month_saled": 100,
+          "description": "粗粮食品，老少皆宜，不可吃甜的要注意戒口哦"
+        },
+        {
+          "spu_id": "1005****0523",
+          "category": "推荐",
+          "name": "柠檬秋刀鱼（热卖）",
+          "min_price": 15.8,
+          "unit": "1个",
+          "month_saled": 200,
+          "description": "柠檬配秋鱼，好比唐伯虎配秋香，哈哈"
+        },
+        {
+          "spu_id": "1005****0333",
+          "category": "折扣",
+          "name": "鲜牛肉手把串（1串）",
+          "min_price": 1.88,
+          "unit": "1串",
+          "month_saled": 7000,
+          "description": "香麻牛肉小串"
+        },
+        {
+          "spu_id": "1005****0332",
+          "category": "折扣",
+          "name": "牛油粒手把串（1串）",
+          "min_price": 1.88,
+          "unit": "1串",
+          "month_saled": 4000,
+          "description": "香而不腻，虽小但精"
+        },
+        {
+          "spu_id": "1420****1686",
+          "category": "品牌亮点",
+          "name": "全国连锁直营品牌，实体门店品质更放心（勿拍）",
+          "min_price": 0.0,
+          "unit": "约1克",
+          "month_saled": 0,
+          "description": "探唐烧烤全国连锁直营！明厨亮灶，看得见的门店品质更放心！"
+        },
+        {
+          "spu_id": "1420****1685",
+          "category": "品牌亮点",
+          "name": "自有无尘中央厨房！全国烧烤标杆企业！（勿拍）",
+          "min_price": 0.0,
+          "unit": "1个",
+          "month_saled": 0,
+          "description": "食品严格把关，所有食材源头可追溯！每天现穿现烤，3000平方无尘车间打造行业领先标杆！"
+        },
+        {
+          "spu_id": "1005****2346",
+          "category": "招牌🍖肉串",
+          "name": "烤台湾香肠（热狗）",
+          "min_price": 7.8,
+          "unit": "1串",
+          "month_saled": 500,
+          "description": "咦？我不说话了，你点我吧"
+        },
+        {
+          "spu_id": "2450****6876",
+          "category": "招牌🍖肉串",
+          "name": "黄金鸡皮（5串）",
+          "min_price": 10.8,
+          "unit": "5串",
+          "month_saled": 100,
+          "description": "酥而不腻"
+        },
+        {
+          "spu_id": "1005****0330",
+          "category": "招牌🍖肉串",
+          "name": "烤羊腰",
+          "min_price": 24.8,
+          "unit": "1串",
+          "month_saled": 100,
+          "description": "吃我！吃我！吃完嘿咻嘿咻！"
+        }
+      ]
+    },
+    {
+      "id": "poi-comments",
+      "name": "门店用户评价",
+      "subtitle": "Store Reviews",
+      "description": "单店首页 10 条评价快照（源总评价数 912 条），保留星级、正文、赞/评/阅计数。",
+      "sourceTotalCount": 912,
+      "sampleCount": 10,
+      "capturedAt": "2026-11-05",
+      "primaryColumns": [
+        "user_masked",
+        "star",
+        "content",
+        "read_count",
+        "vote_count",
+        "pic_count",
+        "created_at"
+      ],
+      "schema": [
+        {
+          "name": "user_masked",
+          "type": "string",
+          "description": "脱敏昵称/匿名",
+          "fillRate": 100,
+          "example": "匿名用户",
+          "primary": true
+        },
+        {
+          "name": "star",
+          "type": "number",
+          "description": "评分星级（满分 5）",
+          "fillRate": 100,
+          "example": "4.5",
+          "primary": true
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "description": "评价正文",
+          "fillRate": 100,
+          "example": "商场里很喜欢的一家回转寿司，店内明亮干净，轨道送餐很方便，上菜速度快。火炙焦糖三…",
+          "primary": true
+        },
+        {
+          "name": "is_quality",
+          "type": "boolean",
+          "description": "是否优质评价",
+          "fillRate": 100,
+          "example": "True",
+          "primary": false
+        },
+        {
+          "name": "read_count",
+          "type": "number",
+          "description": "阅读数",
+          "fillRate": 100,
+          "example": "0",
+          "primary": true
+        },
+        {
+          "name": "vote_count",
+          "type": "number",
+          "description": "有用/点赞数",
+          "fillRate": 100,
+          "example": "0",
+          "primary": true
+        },
+        {
+          "name": "reply_count",
+          "type": "number",
+          "description": "回复数",
+          "fillRate": 100,
+          "example": "0",
+          "primary": false
+        },
+        {
+          "name": "pic_count",
+          "type": "number",
+          "description": "附带图片数",
+          "fillRate": 100,
+          "example": "1",
+          "primary": true
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "description": "发布时间",
+          "fillRate": 100,
+          "example": "2026-11-02 22:14",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "user_masked": "匿名用户",
+          "star": 4.5,
+          "content": "商场里很喜欢的一家回转寿司，店内明亮干净，轨道送餐很方便，上菜速度快。火炙焦糖三文鱼、炸鸡、猪软骨乌冬面都很不错。寿司品类丰富，熟款选择多，不吃生食也友好。缺点是部分寿司米饭偏松，容易散。周末饭点排队严重，建议错峰。整体性价比在线，适合多人小聚。",
+          "is_quality": true,
+          "read_count": 0,
+          "vote_count": 0,
+          "reply_count": 0,
+          "pic_count": 1,
+          "created_at": "2026-11-02 22:14"
+        },
+        {
+          "user_masked": "匿名用户",
+          "star": 5.0,
+          "content": "焦糖鹅肝寿司yyds 牛油果三文鱼寿司也很不错！！",
+          "is_quality": false,
+          "read_count": 0,
+          "vote_count": 0,
+          "reply_count": 0,
+          "pic_count": 3,
+          "created_at": "2026-10-31 14:36"
+        },
+        {
+          "user_masked": "匿名用户",
+          "star": 4.5,
+          "content": "连锁回转寿司，适合一人食、家庭简餐，追求性价比，不适合追求高端刺身体验。平板点单、轨道送餐，出餐快。优先点火炙、焦糖系列，调味足；拉面有点咸。环境干净，吧台座位友好；周末饭点容易等位，建议错峰。整体是合格的日常简餐。",
+          "is_quality": true,
+          "read_count": 0,
+          "vote_count": 0,
+          "reply_count": 0,
+          "pic_count": 7,
+          "created_at": "2026-10-29 22:47"
+        },
+        {
+          "user_masked": "匿名用户",
+          "star": 5.0,
+          "content": "滨寿司是吃熟食寿司的天堂，特别多种寿司新鲜性价比高，火炙款超香",
+          "is_quality": false,
+          "read_count": 0,
+          "vote_count": 0,
+          "reply_count": 0,
+          "pic_count": 3,
+          "created_at": "2026-10-29 18:30"
+        },
+        {
+          "user_masked": "匿名用户",
+          "star": 4.5,
+          "content": "服务很好的 性价比高 在商场里很好找到 餐品也很干净",
+          "is_quality": false,
+          "read_count": 0,
+          "vote_count": 0,
+          "reply_count": 0,
+          "pic_count": 3,
+          "created_at": "2026-10-28 14:19"
+        },
+        {
+          "user_masked": "匿名用户",
+          "star": 4.5,
+          "content": "南山目前唯一一家滨寿司 第一次在这家分店吃 周日六点多排队排了四十分钟 滨需要在前台取号现场等 店门口又很热 没什么空调的感觉 座位也不多 选任意座位会快一些 建议避开高峰饭点来吃 个人感觉滨的熟食产品更出彩 很多芝士和焦糖口味的寿司 很喜欢 还有「寿喜锅」加一份乌冬也是每次必点",
+          "is_quality": true,
+          "read_count": 0,
+          "vote_count": 0,
+          "reply_count": 0,
+          "pic_count": 4,
+          "created_at": "2026-10-21 00:01"
+        },
+        {
+          "user_masked": "匿名用户",
+          "star": 4.5,
+          "content": "性价比高不需要排队餐厅座位多出餐很快 而且味道还可以性价比鹅肝入口即化吃不到鹅肝的腥味调料盖过了鹅肝本身的味道，甜虾海苔是比较推荐的一口满足要是没有虾尾就好了 一口塞进去直接一个大满足「火炙芝士牛肉」最推荐这个牛肉好吃😋在4楼位置很显眼",
+          "is_quality": true,
+          "read_count": 0,
+          "vote_count": 0,
+          "reply_count": 0,
+          "pic_count": 6,
+          "created_at": "2026-10-15 16:52"
+        },
+        {
+          "user_masked": "匿名用户",
+          "star": 4.5,
+          "content": "环境卫生：很干净，就餐环境挺好的。 餐品味道：总体不错。就是咸了，用的是减盐酱油，还是咸，只蘸一点点就还好。 整体感觉：挺好的，不贵，挺好吃。",
+          "is_quality": false,
+          "read_count": 0,
+          "vote_count": 0,
+          "reply_count": 0,
+          "pic_count": 1,
+          "created_at": "2026-10-15 12:11"
+        },
+        {
+          "user_masked": "匿名用户",
+          "star": 5.0,
+          "content": "[米饭]口味：焦糖鹅肝和焦糖「三文鱼」都太太太好吃了 乌冬面也强推 好吃！！ [服务铃]服务：排队 点单上菜飞速飞快 [糖果]性价比：可以！！ 滨寿司体验很棒！焦糖鹅肝、焦糖三文鱼都太太太好吃，焦糖炙烤香气浓郁，口感惊艳，乌冬面劲道入味，强烈推荐。就算需要排队，点单上菜速度飞快，",
+          "is_quality": true,
+          "read_count": 0,
+          "vote_count": 0,
+          "reply_count": 0,
+          "pic_count": 1,
+          "created_at": "2026-10-08 10:47"
+        },
+        {
+          "user_masked": "匿名用户",
+          "star": 5.0,
+          "content": "食材新鲜味道赞，价格实惠服务好，滨寿司是宝藏日料店，值得N刷！",
+          "is_quality": false,
+          "read_count": 0,
+          "vote_count": 0,
+          "reply_count": 0,
+          "pic_count": 4,
+          "created_at": "2026-09-27 14:57"
+        }
+      ]
+    },
+    {
+      "id": "recommend-dishes",
+      "name": "门店推荐菜榜",
+      "subtitle": "Recommended Dishes",
+      "description": "25 道门店网友推荐菜品及推荐人次。",
+      "sourceTotalCount": 25,
+      "sampleCount": 25,
+      "capturedAt": "2026-11-05",
+      "primaryColumns": [
+        "dish_name",
+        "price",
+        "recommend_count"
+      ],
+      "schema": [
+        {
+          "name": "dish_name",
+          "type": "string",
+          "description": "菜品名称",
+          "fillRate": 100,
+          "example": "特惠大切三文鱼",
+          "primary": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "description": "参考价格（元）",
+          "fillRate": 100,
+          "example": "8.0",
+          "primary": true
+        },
+        {
+          "name": "recommend_count",
+          "type": "number",
+          "description": "推荐人数",
+          "fillRate": 100,
+          "example": "109",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "dish_name": "特惠大切三文鱼",
+          "price": 8.0,
+          "recommend_count": 109
+        },
+        {
+          "dish_name": "焦糖大切鹅肝",
+          "price": 15.0,
+          "recommend_count": 93
+        },
+        {
+          "dish_name": "大片切鹅肝",
+          "price": 15.0,
+          "recommend_count": 66
+        },
+        {
+          "dish_name": "焦糖鳗鱼",
+          "price": 10.0,
+          "recommend_count": 56
+        },
+        {
+          "dish_name": "三文鱼",
+          "price": 15.0,
+          "recommend_count": 54
+        },
+        {
+          "dish_name": "火炙焦糖大切三文鱼腩",
+          "price": 0.0,
+          "recommend_count": 44
+        },
+        {
+          "dish_name": "甜虾寿司",
+          "price": 0.0,
+          "recommend_count": 39
+        },
+        {
+          "dish_name": "火炙芝士牛肉",
+          "price": 10.0,
+          "recommend_count": 36
+        },
+        {
+          "dish_name": "鱿鱼寿司",
+          "price": 0.0,
+          "recommend_count": 20
+        },
+        {
+          "dish_name": "特惠飞鱼籽大虾",
+          "price": 0.0,
+          "recommend_count": 20
+        },
+        {
+          "dish_name": "温泉蛋乌冬面",
+          "price": 0.0,
+          "recommend_count": 16
+        },
+        {
+          "dish_name": "寿喜锅",
+          "price": 0.0,
+          "recommend_count": 8
+        },
+        {
+          "dish_name": "天妇罗",
+          "price": 15.0,
+          "recommend_count": 6
+        },
+        {
+          "dish_name": "火炙鳗鱼",
+          "price": 0.0,
+          "recommend_count": 6
+        },
+        {
+          "dish_name": "贝柱旗舰寿司",
+          "price": 0.0,
+          "recommend_count": 6
+        },
+        {
+          "dish_name": "蓝鳍金枪鱼大腹",
+          "price": 10.0,
+          "recommend_count": 5
+        },
+        {
+          "dish_name": "天妇罗鱿鱼",
+          "price": 0.0,
+          "recommend_count": 5
+        },
+        {
+          "dish_name": "章鱼小丸子",
+          "price": 15.0,
+          "recommend_count": 4
+        },
+        {
+          "dish_name": "大阪烧",
+          "price": 15.0,
+          "recommend_count": 4
+        },
+        {
+          "dish_name": "鲽鱼寿司",
+          "price": 10.0,
+          "recommend_count": 4
+        },
+        {
+          "dish_name": "烤肉风味牛肉",
+          "price": 0.0,
+          "recommend_count": 4
+        },
+        {
+          "dish_name": "焦糖三拼（三文鱼/蒸虾/扇贝）",
+          "price": 15.0,
+          "recommend_count": 3
+        },
+        {
+          "dish_name": "火炙三文鱼寿司",
+          "price": 0.0,
+          "recommend_count": 3
+        },
+        {
+          "dish_name": "三文鱼刺身",
+          "price": 28.0,
+          "recommend_count": 2
+        },
+        {
+          "dish_name": "草莓轻脂冰乳沙",
+          "price": 10.0,
+          "recommend_count": 2
+        }
+      ]
+    },
+    {
+      "id": "retail-search",
+      "name": "闪购与买药检索",
+      "subtitle": "Flash Retail & Pharmacy",
+      "description": "合并闪购「柠檬水」与买药「绷带」两类即时零售商品卡片数据。",
+      "sourceTotalCount": 30,
+      "sampleCount": 30,
+      "capturedAt": "2026-11-06",
+      "primaryColumns": [
+        "channel",
+        "keyword",
+        "poi_name",
+        "product_name",
+        "price",
+        "sales_label"
+      ],
+      "schema": [
+        {
+          "name": "channel",
+          "type": "enum",
+          "description": "频道（闪购/买药）",
+          "fillRate": 100,
+          "example": "闪购",
+          "primary": true
+        },
+        {
+          "name": "keyword",
+          "type": "string",
+          "description": "检索词",
+          "fillRate": 100,
+          "example": "柠檬水",
+          "primary": true
+        },
+        {
+          "name": "poi_name",
+          "type": "string",
+          "description": "门店/药房名称",
+          "fillRate": 100,
+          "example": "新力有家便利店(中银大厦店)",
+          "primary": true
+        },
+        {
+          "name": "product_name",
+          "type": "string",
+          "description": "商品名称",
+          "fillRate": 100,
+          "example": "【现制】冰鲜柠檬水饮料700ml*1杯",
+          "primary": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "description": "售价（元）",
+          "fillRate": 100,
+          "example": "3.9",
+          "primary": true
+        },
+        {
+          "name": "origin_price",
+          "type": "number",
+          "description": "原价（元）",
+          "fillRate": 100,
+          "example": "5.0",
+          "primary": false
+        },
+        {
+          "name": "distance",
+          "type": "string",
+          "description": "门店距离",
+          "fillRate": 100,
+          "example": "1.2km",
+          "primary": false
+        },
+        {
+          "name": "sales_label",
+          "type": "string",
+          "description": "月售说明",
+          "fillRate": 100,
+          "example": "—",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "新力有家便利店(中银大厦店)",
+          "product_name": "【现制】冰鲜柠檬水饮料700ml*1杯",
+          "price": 3.9,
+          "origin_price": 5.0,
+          "distance": "1.2km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "全家便利店（嘉里建设广场二店）",
+          "product_name": "欧甄香 冰爽柠檬水580ml/杯",
+          "price": 3.8,
+          "origin_price": 3.8,
+          "distance": "2.1km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "全家便利店（嘉里建设广场二店）",
+          "product_name": "外星人 维C水西西里柠檬口味500ml",
+          "price": 5.5,
+          "origin_price": 5.5,
+          "distance": "2.1km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "小柴购超市（景田店）",
+          "product_name": "柠檬共和国 畅纤柠檬水880ml/瓶 清香微甜柠檬汁饮料运动解渴",
+          "price": 7.5,
+          "origin_price": 9.9,
+          "distance": "2.8km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "美宜佳（岗厦东D369店）",
+          "product_name": "中汇冰鲜柠檬水500g/杯",
+          "price": 4.48,
+          "origin_price": 4.48,
+          "distance": "2.0km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "优购哆超市(福田店)",
+          "product_name": "依能 蜜柠水 柠檬味果味饮料 1L/瓶 大瓶装清新蜜柠檬味温润清甜果味饮品（不兑奖)",
+          "price": 3.9,
+          "origin_price": 5.4,
+          "distance": "4.5km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "仟店超市（皇岗店）",
+          "product_name": "怡宝 蜜水柠檬水果饮料 480ml/瓶",
+          "price": 4.89,
+          "origin_price": 6.0,
+          "distance": "4.4km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "鲸GO生活超市（皇岗店）",
+          "product_name": "元气森林 本榨冰鲜柠檬水 900ml*3瓶 -196°锁鲜冷榨酸甜冰爽",
+          "price": 19.8,
+          "origin_price": 19.9,
+          "distance": "4.9km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "美宜佳（市政大院粤37695店）",
+          "product_name": "中汇冰鲜柠檬水500g/杯",
+          "price": 4.48,
+          "origin_price": 4.48,
+          "distance": "2.8km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "小象超市（文蔚店）",
+          "product_name": "小象蜂蜜柠檬水饮料560ml*2瓶",
+          "price": 8.9,
+          "origin_price": 15.5,
+          "distance": "2.4km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "罗森便利店（国际商会大厦店）",
+          "product_name": "恋友熙冰爽柠檬水 580克(g)/瓶",
+          "price": 4.5,
+          "origin_price": 4.5,
+          "distance": "1.7km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "美惠源超市（岗厦店）",
+          "product_name": "蜂解 柠檬蜂蜜水 分离式便携0脂健康果汁饮料 400ml/瓶",
+          "price": 7.0,
+          "origin_price": 8.5,
+          "distance": "2.0km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "小象超市（文蔚店）",
+          "product_name": "小象蜂蜜柠檬水饮料560ml(冰镇)",
+          "price": 5.78,
+          "origin_price": 5.78,
+          "distance": "2.4km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "鲸GO生活超市（皇岗店）",
+          "product_name": "元气森林 本榨冰鲜柠檬水 900ml/瓶 低糖-196°锁鲜冷榨酸甜冰爽",
+          "price": 6.4,
+          "origin_price": 6.5,
+          "distance": "4.9km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "美宜佳(福田街道粤25092店)",
+          "product_name": "中汇冰鲜柠檬水500g/杯",
+          "price": 4.48,
+          "origin_price": 4.48,
+          "distance": "5.1km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "小柴购超市（景田店）",
+          "product_name": "元气森林 外星人 西西里柠檬味饮料500ml/瓶 低糖清爽柠檬维C柠檬水饮料",
+          "price": 4.99,
+          "origin_price": 7.0,
+          "distance": "2.8km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "小柴购超市（华强北店）",
+          "product_name": "柠檬共和国 畅纤柠檬水880ml/瓶 清香微甜柠檬汁饮料运动解渴",
+          "price": 7.5,
+          "origin_price": 9.9,
+          "distance": "3.9km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "歪马送酒（岗厦北店）",
+          "product_name": "蜂解 柠檬蜂蜜水360ml",
+          "price": 7.2,
+          "origin_price": 7.2,
+          "distance": "2.2km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "美惠源超市（岗厦店）",
+          "product_name": "农夫山泉 水溶C100 柠檬味 复合果汁饮料445ml/瓶",
+          "price": 4.8,
+          "origin_price": 5.5,
+          "distance": "2.0km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "闪购",
+          "keyword": "柠檬水",
+          "poi_name": "小柴购超市（福田店）",
+          "product_name": "柠檬共和国 畅纤柠檬水880ml/瓶 清香微甜柠檬汁饮料运动解渴",
+          "price": 7.5,
+          "origin_price": 9.9,
+          "distance": "4.8km",
+          "sales_label": "—"
+        },
+        {
+          "channel": "买药",
+          "keyword": "绷带",
+          "poi_name": "医万佳（国创店）",
+          "product_name": "[海氏海诺]医用脱脂纱布绷带6*600cm*2卷/袋",
+          "price": 6.8,
+          "origin_price": 0.0,
+          "distance": "1.6km",
+          "sales_label": "已售400+"
+        },
+        {
+          "channel": "买药",
+          "keyword": "绷带",
+          "poi_name": "海氏海诺官方旗舰店（多丽店）",
+          "product_name": "[海氏海诺]外科纱布敷料(无菌)(纱布块)(7.5cm*7.5cm-8P)*5片/袋纱布绷带伤口包扎固定棉布敷料",
+          "price": 1.0,
+          "origin_price": 0.0,
+          "distance": "5.3km",
+          "sales_label": "已售100+"
+        },
+        {
+          "channel": "买药",
+          "keyword": "绷带",
+          "poi_name": "益恒通医疗器械(福田中心店)",
+          "product_name": "[海氏海诺]弹性绷带(弹性无纺布自粘型)(HN-04)1卷/包医用纱布伤口扭伤固定弹力绷带",
+          "price": 1.59,
+          "origin_price": 0.0,
+          "distance": "4.2km",
+          "sales_label": "已售2000+"
+        },
+        {
+          "channel": "买药",
+          "keyword": "绷带",
+          "poi_name": "小二佳医疗器械(梅林店)",
+          "product_name": "[领多]自粘弹力绷带(无纺布型)*1卷/袋医用胶带卷伤口包扎运动透气绑带",
+          "price": 1.88,
+          "origin_price": 0.0,
+          "distance": "4.7km",
+          "sales_label": "已售400+"
+        },
+        {
+          "channel": "买药",
+          "keyword": "绷带",
+          "poi_name": "优养蓝蓝营养保健馆（福田中心店）",
+          "product_name": "[海氏海诺]脱脂纱布绷带*2卷/袋医用非无菌纱布绷带伤口包扎外科止血纱布护理固定绑带",
+          "price": 2.93,
+          "origin_price": 0.0,
+          "distance": "4.2km",
+          "sales_label": "已售100+"
+        },
+        {
+          "channel": "买药",
+          "keyword": "绷带",
+          "poi_name": "海氏海诺官方旗舰店（多丽店）",
+          "product_name": "[棉氏佳族]弹性绷带(BSW-04)450*2.5cm*1卷/袋多规格手指关节伤口包扎固定绷带",
+          "price": 1.87,
+          "origin_price": 0.0,
+          "distance": "5.3km",
+          "sales_label": "已售27"
+        },
+        {
+          "channel": "买药",
+          "keyword": "绷带",
+          "poi_name": "医万佳（国创店）",
+          "product_name": "【芝其正】医用纱布绷带卷伤口包扎固定敷料压力绑带非无菌脱脂 多规格可选 5/10卷/袋",
+          "price": 15.0,
+          "origin_price": 0.0,
+          "distance": "1.6km",
+          "sales_label": "已售200+"
+        },
+        {
+          "channel": "买药",
+          "keyword": "绷带",
+          "poi_name": "优养蓝蓝营养保健馆（梅林店）",
+          "product_name": "[海氏海诺]医用纱布弹力绷带自粘弹性伤口包扎纱布卷运动训练压透气绑带 多规格可自选",
+          "price": 1.59,
+          "origin_price": 0.0,
+          "distance": "5.3km",
+          "sales_label": "已售71"
+        },
+        {
+          "channel": "买药",
+          "keyword": "绷带",
+          "poi_name": "海氏海诺官方旗舰店（多丽店）",
+          "product_name": "[倍适威]护指自粘绷带(无纺布型)450*2.5cm*3卷/盒保护手指护指胶带写字颜色随机",
+          "price": 6.9,
+          "origin_price": 0.0,
+          "distance": "5.3km",
+          "sales_label": "已售12"
+        },
+        {
+          "channel": "买药",
+          "keyword": "绷带",
+          "poi_name": "海氏海诺官方旗舰店（多丽店）",
+          "product_name": "[倍适威]纱布绷带8cm*6m*1卷/袋伤口皮肤破损包扎一次性纱布",
+          "price": 3.0,
+          "origin_price": 0.0,
+          "distance": "5.3km",
+          "sales_label": "已售6"
+        }
+      ]
+    }
+  ]
+}

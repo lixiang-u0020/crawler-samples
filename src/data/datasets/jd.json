@@ -1,0 +1,409 @@
+{
+  "slug": "jd",
+  "name": "京东秒杀",
+  "englishName": "JD Seckill",
+  "platform": "web",
+  "category": "电商零售",
+  "domainLabel": "jd.com",
+  "summary": "秒杀频道商品列表结构化采集样本，提取 SKU、实时秒杀价、自营标识、店铺名称与累计好评数。",
+  "highlights": [
+    "分页采集 3 页共 150 条商品快照",
+    "保留价格与好评数整型标准化字段"
+  ],
+  "tags": [
+    "电商",
+    "商品定价"
+  ],
+  "updatedAt": "2026-10-14",
+  "datasets": [
+    {
+      "id": "seckill-items",
+      "name": "秒杀商品列表",
+      "subtitle": "Seckill SKU List",
+      "description": "从 150 条秒杀商品中抽样 40 条，包含价格、店铺、自营标识与累计好评。",
+      "sourceTotalCount": 150,
+      "sampleCount": 40,
+      "capturedAt": "2026-10-14",
+      "primaryColumns": [
+        "sku_id",
+        "title",
+        "price",
+        "shop",
+        "is_self_operated",
+        "good_reviews"
+      ],
+      "schema": [
+        {
+          "name": "sku_id",
+          "type": "string",
+          "description": "商品 SKU ID",
+          "fillRate": 100,
+          "example": "100321769600",
+          "primary": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "商品标题",
+          "fillRate": 100,
+          "example": "淘淘氧棉天山白消毒级卫生巾纯棉透气日用240mm2片【试用渠道专用链接】",
+          "primary": true
+        },
+        {
+          "name": "price",
+          "type": "number",
+          "description": "秒杀价格（元）",
+          "fillRate": 100,
+          "example": "19.8",
+          "primary": true
+        },
+        {
+          "name": "shop",
+          "type": "string",
+          "description": "店铺名称",
+          "fillRate": 100,
+          "example": "淘淘氧棉京东自营旗舰店",
+          "primary": true
+        },
+        {
+          "name": "is_self_operated",
+          "type": "boolean",
+          "description": "是否京东自营",
+          "fillRate": 100,
+          "example": "True",
+          "primary": true
+        },
+        {
+          "name": "good_reviews",
+          "type": "number",
+          "description": "累计好评数",
+          "fillRate": 100,
+          "example": "10000",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "sku_id": "100321769600",
+          "title": "淘淘氧棉天山白消毒级卫生巾纯棉透气日用240mm2片【试用渠道专用链接】",
+          "price": 19.8,
+          "shop": "淘淘氧棉京东自营旗舰店",
+          "good_reviews": 10000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "2922989",
+          "title": "蒙牛【新鲜日期】特仑苏纯牛奶250ml*16盒 3.6g蛋白 礼盒",
+          "price": 47.4,
+          "shop": "蒙牛京东自营旗舰店",
+          "good_reviews": 5000000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "100413568484",
+          "title": "冷酸灵源生修护重组蛋白抗敏牙膏25g 7天修护牙龈和敏感牙齿 对抗口气",
+          "price": 4.9,
+          "shop": "冷酸灵京东自营旗舰店",
+          "good_reviews": 10000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "100182799999",
+          "title": "兰蔻【返25元券】塑颜精雕面霜2ml",
+          "price": 54.0,
+          "shop": "兰蔻京东自营旗舰店",
+          "good_reviews": 5000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "10231563046649",
+          "title": "东岳食用盐加碘纯晶盐业食用调味料腌制细盐京东快递 400g*1袋",
+          "price": 3.1,
+          "shop": "京喜自营官方店",
+          "good_reviews": 500,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "100114519897",
+          "title": "好易康养护牙龈溶菌酶牙膏 改善牙龈改善牙菌斑9号25g/支",
+          "price": 1.0,
+          "shop": "好易康京东自营旗舰店",
+          "good_reviews": 100000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "100289709472",
+          "title": "心相印【樊振东推荐】洗脸巾80抽*10包婴儿柔巾母婴适用 一次性抽取式",
+          "price": 77.0,
+          "shop": "心相印京东自营旗舰店",
+          "good_reviews": 200000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "5673982",
+          "title": "小鹿妈妈 专业洁齿牙线棒齿缝青年款牙签52支/盒 6盒312支",
+          "price": 25.8,
+          "shop": "小鹿妈妈京东自营旗舰店",
+          "good_reviews": 1000000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "10058608526507",
+          "title": "百草味 板栗仁500g 坚果炒货板栗即食栗子办公室休闲健康零食 板栗仁500g(50g*10包)",
+          "price": 21.79,
+          "shop": "百草味官方旗舰店",
+          "good_reviews": 10000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "10221370569761",
+          "title": "漫花山茶花挂式抽纸大包纸巾实惠装卫生间家用卫生纸悬挂【专享s】 4层 1400张*2提",
+          "price": 9.9,
+          "shop": "漫花日用旗舰店",
+          "good_reviews": 2000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "10216689609051",
+          "title": "立白大师香氛内衣皂除菌率99%女士内衣内裤专用肥皂高效去血渍洗衣皂 大师香氛内衣皂102g",
+          "price": 6.1,
+          "shop": "立白大师香氛洗护旗舰店",
+          "good_reviews": 5000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "10154165652171",
+          "title": "丝飘悬挂式底部抽纸家用实惠装整箱装纸巾厕纸面巾纸卫生纸批发 1000张*10提",
+          "price": 29.8,
+          "shop": "丝飘清洁纸品旗舰店",
+          "good_reviews": 5000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "10212020751338",
+          "title": "有机银耳古田精选白木耳干货孕妇小糯耳煲汤雪耳燕耳滋补食材胶质 有机本草银耳净重40克*1罐【精选品质】",
+          "price": 5.99,
+          "shop": "京喜自营官方店",
+          "good_reviews": 500,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "10202530557156",
+          "title": "夜光骑行风力发光小飞机挂灯电动摩托车载摆件礼物小风扇氛围夜灯 小飞机【颜色随机】",
+          "price": 5.99,
+          "shop": "京喜自营官方店",
+          "good_reviews": 1000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "1190594",
+          "title": "维达（Vinda）超韧手帕纸4层8片18包 假期出行 热销爆款大尺寸 无香便携小包",
+          "price": 9.9,
+          "shop": "维达京东自营旗舰店",
+          "good_reviews": 3000000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "10160274985335",
+          "title": "【王牌专享】荞麦挂面杂粮挂面面条 山西特产粗粮杂粮 【限时优惠3单】荞麦挂面100g*2包",
+          "price": 6.69,
+          "shop": "京喜自营官方店",
+          "good_reviews": 20000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "3742086",
+          "title": "伊利【新鲜日期】金典纯牛奶早餐奶250ml*16盒3.6g 礼盒装",
+          "price": 42.8,
+          "shop": "伊利牛奶京东自营旗舰店",
+          "good_reviews": 5000000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "100138950284",
+          "title": "京鲜生 福建琯溪蜜柚净重10斤 大小果混发 源头直发【家庭分享装】",
+          "price": 19.8,
+          "shop": "水果源头直发京东自营专区",
+          "good_reviews": 50000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "10075522977183",
+          "title": "长寿花玉米油物理压榨一级非转基因食用油 5L*2桶",
+          "price": 129.8,
+          "shop": "长寿花官方旗舰店",
+          "good_reviews": 2000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "100258095566",
+          "title": "佳农宝菜山东正宗烟薯25号为烤而生净重3斤装单果100g+源头直发",
+          "price": 10.29,
+          "shop": "宝菜京东自营旗舰店",
+          "good_reviews": 10000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "100043061869",
+          "title": "伊利【新鲜日期】纯牛奶苗条装 200ml*24盒 3.2g优质乳蛋白",
+          "price": 38.9,
+          "shop": "伊利牛奶京东自营旗舰店",
+          "good_reviews": 5000000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "100042780499",
+          "title": "京鲜生 四川爱媛38号果冻橙4.5-5斤大小果混发 源头直发包邮",
+          "price": 24.9,
+          "shop": "水果源头直发京东自营专区",
+          "good_reviews": 200000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "10190404191201",
+          "title": "漫花山茶花大包抽纸纸巾大尺寸餐巾纸面巾纸家用卫生纸原木纸抽纸C 山茶花抽纸 5层 400张*6包",
+          "price": 10.9,
+          "shop": "漫花日用旗舰店",
+          "good_reviews": 2000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "100032429282",
+          "title": "雅诗兰黛智妍胶原霜滋润款面霜75ml淡纹紧致护肤品套装化妆品礼盒生日礼物",
+          "price": 1094.0,
+          "shop": "Estee Lauder雅诗兰黛京东自营旗舰店",
+          "good_reviews": 50000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "100059189296",
+          "title": "京鲜生  福建红心蜜柚2粒 单果净重1.5-2斤  生鲜水果 源头直发包邮",
+          "price": 9.9,
+          "shop": "水果源头直发京东自营专区",
+          "good_reviews": 20000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "100006970555",
+          "title": "蒙牛【新鲜日期】全脂纯牛奶200ml*24盒 3.2g蛋白 家庭送礼囤货",
+          "price": 35.46,
+          "shop": "蒙牛京东自营旗舰店",
+          "good_reviews": 5000000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "10225145989442",
+          "title": "五月私语【夏季专研】轻云pro蚕丝安睡裤生理期姨妈安心裤官方旗舰店正品 L 24片 110-140斤",
+          "price": 29.9,
+          "shop": "五月私语官方旗舰店",
+          "good_reviews": 1000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "10120514417084",
+          "title": "现挖沙地蜜薯红薯新鲜农家糖心番薯烤地瓜软糯批发黄心包邮 沙地蜜薯2斤装中小果 含箱",
+          "price": 4.88,
+          "shop": "京喜自营官方店",
+          "good_reviews": 200000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "10075487816761",
+          "title": "雨森（YUSEN）妇婴抽纸400张加厚纸巾餐巾纸大包面巾纸厕纸卫生纸纸抽 4层 400张*6包",
+          "price": 9.98,
+          "shop": "雨森纸品官方旗舰店",
+          "good_reviews": 100000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "100129349983",
+          "title": "京鲜生云南金秋砂糖橘礼盒 净重3斤 单果35mm+生鲜水果源头直发包邮",
+          "price": 24.8,
+          "shop": "水果源头直发京东自营专区",
+          "good_reviews": 100000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "8622236",
+          "title": "维达（Vinda）抽纸 超韧3层126抽*20包S码 湿水不易破 卫生纸 纸巾 餐巾纸 整箱",
+          "price": 38.7,
+          "shop": "维达京东自营旗舰店",
+          "good_reviews": 5000000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "10212837120041",
+          "title": "OarmiLk吾岛酸奶0蔗糖低糖多口味6种有益菌生牛乳发酵低温酸奶早餐  24杯 无蔗糖80g*15杯+无蔗糖120g*9杯 24杯",
+          "price": 98.99,
+          "shop": "吾岛官方旗舰店",
+          "good_reviews": 1000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "10211685286092",
+          "title": "林清轩精华油4.0山茶花面部精华油以油养肤修护屏障淡纹节日礼物送女友 50ml精华油",
+          "price": 162.0,
+          "shop": "林清轩官方旗舰店",
+          "good_reviews": 500,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "10175652576616",
+          "title": "立白香氛洗衣液组合装家用洗衣套餐 快速去渍 樱花液100g+液100g",
+          "price": 5.9,
+          "shop": "立白家居旗舰店",
+          "good_reviews": 500,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "10088739021341",
+          "title": "亨泰丰源红薯新鲜龙九蜜薯河南开封特产沙地地瓜红苕蔬菜 当季鲜挖现发 蜜薯9斤中果 实惠",
+          "price": 17.9,
+          "shop": "亨泰丰源官方旗舰店",
+          "good_reviews": 1000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "100305065390",
+          "title": "得力（deli）【零甲醛+抗菌】36色超轻粘土安全一键开盖桶幼儿园手工DIY彩泥橡皮泥黏土学生生日开学礼物",
+          "price": 25.5,
+          "shop": "得力（deli）文具京东自营旗舰店",
+          "good_reviews": 20000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "10095884109414",
+          "title": "祺安3熊猫乳木果油护臀系列柔软亲肤大吸收新生儿尿裤拉拉裤试用装 纸尿裤XL码4片12-17KG",
+          "price": 5.9,
+          "shop": "祺安官方旗舰店",
+          "good_reviews": 10000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "10162162578419",
+          "title": "林清轩【于适同款】山茶花3.0面部精华油以油养肤抗皱淡纹精华护肤 3.0精华油50ml",
+          "price": 209.0,
+          "shop": "林清轩官方旗舰店",
+          "good_reviews": 1000,
+          "is_self_operated": false
+        },
+        {
+          "sku_id": "100144755226",
+          "title": "京鲜生四川大凉山丑苹果 净重4.5斤装单果70-75mm 盐源丑苹果 源头直发",
+          "price": 22.8,
+          "shop": "水果源头直发京东自营专区",
+          "good_reviews": 10000,
+          "is_self_operated": true
+        },
+        {
+          "sku_id": "100117740129",
+          "title": "京鲜生&聚怀斋温县垆土铁棍山药净重5斤  单根42-47cm源头直发",
+          "price": 32.89,
+          "shop": "蔬菜源头直发京东自营专区",
+          "good_reviews": 20000,
+          "is_self_operated": true
+        }
+      ]
+    }
+  ]
+}

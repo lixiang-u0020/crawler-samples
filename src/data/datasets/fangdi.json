@@ -1,0 +1,591 @@
+{
+  "slug": "fangdi",
+  "name": "网上房地产",
+  "englishName": "Shanghai Fangdi Second-hand",
+  "platform": "web",
+  "category": "房产交易",
+  "domainLabel": "fangdi.com.cn",
+  "summary": "上海市官方房地产交易平台二手房源挂牌列表样本，覆盖行政区、坐落位置、户型、朝向、总楼层与建筑面积等核心字段。",
+  "highlights": [
+    "全量挂牌池约 28.4 万套（按区县拆分采集）",
+    "含全市抽样与黄浦区条件筛选两组验证数据"
+  ],
+  "tags": [
+    "房产挂牌",
+    "政务公开数据"
+  ],
+  "updatedAt": "2026-11-14",
+  "datasets": [
+    {
+      "id": "shanghai-listings",
+      "name": "全市二手房挂牌",
+      "subtitle": "Shanghai Old House Listings",
+      "description": "全市多行政区二手房源挂牌分页样本 30 条（源平台挂牌总量约 284,845 套）。",
+      "sourceTotalCount": 284845,
+      "sampleCount": 30,
+      "capturedAt": "2026-10-24",
+      "primaryColumns": [
+        "district",
+        "location",
+        "house_type",
+        "orientation",
+        "total_floor",
+        "area_sqm",
+        "page"
+      ],
+      "schema": [
+        {
+          "name": "detail_id",
+          "type": "string",
+          "description": "房源记录 ID（局部脱敏）",
+          "fillRate": 100,
+          "example": "f47914****9507",
+          "primary": false
+        },
+        {
+          "name": "district",
+          "type": "enum",
+          "description": "所在行政区",
+          "fillRate": 100,
+          "example": "崇明区",
+          "primary": true
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "description": "房屋坐落地址",
+          "fillRate": 100,
+          "example": "城桥镇东门新村29号***",
+          "primary": true
+        },
+        {
+          "name": "house_type",
+          "type": "string",
+          "description": "户型结构",
+          "fillRate": 100,
+          "example": "其他",
+          "primary": true
+        },
+        {
+          "name": "orientation",
+          "type": "enum",
+          "description": "房屋朝向",
+          "fillRate": 100,
+          "example": "南",
+          "primary": true
+        },
+        {
+          "name": "total_floor",
+          "type": "number",
+          "description": "总楼层",
+          "fillRate": 100,
+          "example": "6",
+          "primary": true
+        },
+        {
+          "name": "area_sqm",
+          "type": "number",
+          "description": "建筑面积（㎡）",
+          "fillRate": 100,
+          "example": "61.94",
+          "primary": true
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "description": "来源分页页码",
+          "fillRate": 100,
+          "example": "1",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "detail_id": "f47914****9507",
+          "district": "崇明区",
+          "location": "城桥镇东门新村29号***",
+          "house_type": "其他",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 61.94,
+          "page": 1
+        },
+        {
+          "detail_id": "299a89****9507",
+          "district": "嘉定区",
+          "location": "嘉定区封周路508弄",
+          "house_type": "二室二厅",
+          "orientation": "南",
+          "total_floor": 24,
+          "area_sqm": 95.73,
+          "page": 1
+        },
+        {
+          "detail_id": "21c4b0****9507",
+          "district": "静安区",
+          "location": "洛川中路",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 47.49,
+          "page": 1
+        },
+        {
+          "detail_id": "21fcdd****9507",
+          "district": "浦东新区",
+          "location": "绿地东上海(三期)",
+          "house_type": "三室二厅",
+          "orientation": "南",
+          "total_floor": 18,
+          "area_sqm": 126.22,
+          "page": 1
+        },
+        {
+          "detail_id": "823af0****9507",
+          "district": "青浦区",
+          "location": "青浦区朱家角镇珠湖路669弄",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 5,
+          "area_sqm": 92.21,
+          "page": 1
+        },
+        {
+          "detail_id": "29bb3e****9507",
+          "district": "闵行区",
+          "location": "古北路",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 18,
+          "area_sqm": 402.86,
+          "page": 1
+        },
+        {
+          "detail_id": "6877d6****9507",
+          "district": "长宁区",
+          "location": "水城路45弄",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 36.55,
+          "page": 1
+        },
+        {
+          "detail_id": "e63984****9507",
+          "district": "浦东新区",
+          "location": "崂山路551弄",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 37.04,
+          "page": 1
+        },
+        {
+          "detail_id": "8523a1****9507",
+          "district": "普陀区",
+          "location": "香樟路",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 85.66,
+          "page": 1
+        },
+        {
+          "detail_id": "541818****9507",
+          "district": "长宁区",
+          "location": "黄金城道259弄",
+          "house_type": "二室二厅",
+          "orientation": "南",
+          "total_floor": 15,
+          "area_sqm": 121.3,
+          "page": 1
+        },
+        {
+          "detail_id": "823c43****9507",
+          "district": "浦东新区",
+          "location": "金钻路1313弄3号1***",
+          "house_type": "二室二厅",
+          "orientation": "南",
+          "total_floor": 20,
+          "area_sqm": 85.56,
+          "page": 2
+        },
+        {
+          "detail_id": "85e52f****9507",
+          "district": "浦东新区",
+          "location": "济阳路95弄",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 57.84,
+          "page": 2
+        },
+        {
+          "detail_id": "5ea2c9****9507",
+          "district": "浦东新区",
+          "location": "金杨十街坊",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 37.6,
+          "page": 2
+        },
+        {
+          "detail_id": "ac7bd1****9507",
+          "district": "浦东新区",
+          "location": "周浦镇瑞浦路8弄36号***",
+          "house_type": "二室一厅",
+          "orientation": "南",
+          "total_floor": 5,
+          "area_sqm": 76.26,
+          "page": 2
+        },
+        {
+          "detail_id": "d9a708****9507",
+          "district": "松江区",
+          "location": "松江区新松江路1188弄",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 4,
+          "area_sqm": 36.78,
+          "page": 2
+        },
+        {
+          "detail_id": "dc02ce****9507",
+          "district": "普陀区",
+          "location": "清涧路68弄",
+          "house_type": "二室二厅",
+          "orientation": "南",
+          "total_floor": 18,
+          "area_sqm": 98.56,
+          "page": 2
+        },
+        {
+          "detail_id": "78c69a****9507",
+          "district": "宝山区",
+          "location": "新沪路",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 144.6,
+          "page": 2
+        },
+        {
+          "detail_id": "c3e846****9507",
+          "district": "闵行区",
+          "location": "古北路",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 18,
+          "area_sqm": 405.9,
+          "page": 2
+        },
+        {
+          "detail_id": "a7b1b5****9507",
+          "district": "浦东新区",
+          "location": "惠南镇拱极路2381弄",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 4,
+          "area_sqm": 197.18,
+          "page": 2
+        },
+        {
+          "detail_id": "371761****9507",
+          "district": "浦东新区",
+          "location": "汇福家园泰丰里",
+          "house_type": "三室二厅",
+          "orientation": "不明",
+          "total_floor": 15,
+          "area_sqm": 100.85,
+          "page": 2
+        },
+        {
+          "detail_id": "7ec31a****9507",
+          "district": "宝山区",
+          "location": "新沪路",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 144.6,
+          "page": 3
+        },
+        {
+          "detail_id": "c6462f****9507",
+          "district": "浦东新区",
+          "location": "浦三路",
+          "house_type": "一室两厅",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 123.66,
+          "page": 3
+        },
+        {
+          "detail_id": "e8f436****9507",
+          "district": "闵行区",
+          "location": "古龙路300弄",
+          "house_type": "三室二厅",
+          "orientation": "南",
+          "total_floor": 18,
+          "area_sqm": 144.41,
+          "page": 3
+        },
+        {
+          "detail_id": "1921af****9507",
+          "district": "宝山区",
+          "location": "沪太路",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 80.7,
+          "page": 3
+        },
+        {
+          "detail_id": "2b9cfd****9507",
+          "district": "奉贤区",
+          "location": "奉贤区富竹路",
+          "house_type": "三室二厅",
+          "orientation": "南",
+          "total_floor": 18,
+          "area_sqm": 135.23,
+          "page": 3
+        },
+        {
+          "detail_id": "62ade2****9507",
+          "district": "闵行区",
+          "location": "东川路333弄",
+          "house_type": "二室二厅",
+          "orientation": "南",
+          "total_floor": 5,
+          "area_sqm": 144.25,
+          "page": 3
+        },
+        {
+          "detail_id": "0a1064****9507",
+          "district": "浦东新区",
+          "location": "康桥镇秀浦路800弄20号***",
+          "house_type": "二室二厅",
+          "orientation": "南",
+          "total_floor": 14,
+          "area_sqm": 91.57,
+          "page": 3
+        },
+        {
+          "detail_id": "067e6d****9507",
+          "district": "浦东新区",
+          "location": "西泰林路",
+          "house_type": "三室二厅",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 121.65,
+          "page": 3
+        },
+        {
+          "detail_id": "95aa02****9507",
+          "district": "浦东新区",
+          "location": "金桥爱建园",
+          "house_type": "三室三厅",
+          "orientation": "南",
+          "total_floor": 11,
+          "area_sqm": 176.32,
+          "page": 3
+        },
+        {
+          "detail_id": "e7f93e****9507",
+          "district": "宝山区",
+          "location": "杨泰路",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 86.39,
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "huangpu-filtered",
+      "name": "黄浦区筛选样本",
+      "subtitle": "Huangpu District Filtered",
+      "description": "按黄浦区条件过滤后的复核样本 10 条（黄浦区挂牌池约 7,305 套）。",
+      "sourceTotalCount": 7305,
+      "sampleCount": 10,
+      "capturedAt": "2026-11-14",
+      "primaryColumns": [
+        "district",
+        "location",
+        "house_type",
+        "orientation",
+        "total_floor",
+        "area_sqm"
+      ],
+      "schema": [
+        {
+          "name": "detail_id",
+          "type": "string",
+          "description": "房源记录 ID（局部脱敏）",
+          "fillRate": 100,
+          "example": "01c464****9507",
+          "primary": false
+        },
+        {
+          "name": "district",
+          "type": "enum",
+          "description": "所在行政区",
+          "fillRate": 100,
+          "example": "黄浦区",
+          "primary": true
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "description": "房屋坐落地址",
+          "fillRate": 100,
+          "example": "瞿溪路",
+          "primary": true
+        },
+        {
+          "name": "house_type",
+          "type": "string",
+          "description": "户型结构",
+          "fillRate": 100,
+          "example": "其他",
+          "primary": true
+        },
+        {
+          "name": "orientation",
+          "type": "enum",
+          "description": "房屋朝向",
+          "fillRate": 100,
+          "example": "南",
+          "primary": true
+        },
+        {
+          "name": "total_floor",
+          "type": "number",
+          "description": "总楼层",
+          "fillRate": 100,
+          "example": "6",
+          "primary": true
+        },
+        {
+          "name": "area_sqm",
+          "type": "number",
+          "description": "建筑面积（㎡）",
+          "fillRate": 100,
+          "example": "28.11",
+          "primary": true
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "description": "来源分页页码",
+          "fillRate": 100,
+          "example": "1",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "detail_id": "01c464****9507",
+          "district": "黄浦区",
+          "location": "瞿溪路",
+          "house_type": "其他",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 28.11,
+          "page": 1
+        },
+        {
+          "detail_id": "667947****9507",
+          "district": "黄浦区",
+          "location": "斜土路",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 23.11,
+          "page": 1
+        },
+        {
+          "detail_id": "bafd23****9507",
+          "district": "黄浦区",
+          "location": "斜土路",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 23.11,
+          "page": 1
+        },
+        {
+          "detail_id": "846179****9507",
+          "district": "黄浦区",
+          "location": "斜土路",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 23.11,
+          "page": 1
+        },
+        {
+          "detail_id": "148d8d****9507",
+          "district": "黄浦区",
+          "location": "打浦路316弄35号***",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 7,
+          "area_sqm": 56.4,
+          "page": 1
+        },
+        {
+          "detail_id": "70c0ef****9507",
+          "district": "黄浦区",
+          "location": "西藏南",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 46.6,
+          "page": 1
+        },
+        {
+          "detail_id": "33a0fe****9507",
+          "district": "黄浦区",
+          "location": "西凌新?",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 7,
+          "area_sqm": 39.69,
+          "page": 1
+        },
+        {
+          "detail_id": "26966f****9507",
+          "district": "黄浦区",
+          "location": "中福花苑二期",
+          "house_type": "二室一厅",
+          "orientation": "南",
+          "total_floor": 23,
+          "area_sqm": 53.57,
+          "page": 1
+        },
+        {
+          "detail_id": "e107a7****9507",
+          "district": "黄浦区",
+          "location": "马当路301弄",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 3,
+          "area_sqm": 30.44,
+          "page": 1
+        },
+        {
+          "detail_id": "aebb39****9507",
+          "district": "黄浦区",
+          "location": "中山南一路101弄",
+          "house_type": "未标注",
+          "orientation": "南",
+          "total_floor": 6,
+          "area_sqm": 44.18,
+          "page": 1
+        }
+      ]
+    }
+  ]
+}

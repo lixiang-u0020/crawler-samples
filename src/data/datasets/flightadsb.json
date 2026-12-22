@@ -1,0 +1,835 @@
+{
+  "slug": "flightadsb",
+  "name": "飞常准 FlightADSB",
+  "englishName": "FlightADSB Airport Telemetry",
+  "category": "航空动态",
+  "domainLabel": "flightadsb.variflight.com",
+  "summary": "民航机场进港大屏实时航班动态样本（以 TSN 天津滨海机场为例），完成响应解码、时区换算与航班状态码中文映射。",
+  "highlights": [
+    "完整解析航班号、航司、执飞机型、机尾号与计划/实际/预计起降时间",
+    "自动按始发/目的机场时区偏移（UTC+8）换算人类可读时间",
+    "区分全部进港、ADS-B 即将到达（含实时 ETA）与已落地三类大屏视图"
+  ],
+  "tags": [
+    "民航实时动态",
+    "ADS-B ETA",
+    "时区自动校正",
+    "状态码字典映射"
+  ],
+  "updatedAt": "2026-11-28",
+  "datasets": [
+    {
+      "id": "airport-arrivals",
+      "name": "机场全部进港列表（TSN）",
+      "subtitle": "Airport Arrival Board",
+      "description": "天津滨海国际机场（TSN）进港大屏分页快照（总计 206 班，当前展示首屏 15 班结构化明细）。",
+      "sourceTotalCount": 206,
+      "sampleCount": 15,
+      "capturedAt": "2026-11-28",
+      "primaryColumns": [
+        "fnum",
+        "origin_city",
+        "route",
+        "status_text",
+        "aircraft_type",
+        "aircraft_reg",
+        "scheduled_arr",
+        "estimated_arr"
+      ],
+      "schema": [
+        {
+          "name": "fnum",
+          "type": "string",
+          "description": "航班号（如 FM9119）",
+          "fillRate": 100,
+          "example": "FM9119",
+          "primary": true
+        },
+        {
+          "name": "airline",
+          "type": "string",
+          "description": "航司 IATA 二字码",
+          "fillRate": 100,
+          "example": "FM",
+          "primary": true
+        },
+        {
+          "name": "route",
+          "type": "string",
+          "description": "起降航线（始发 IATA -> 目的 IATA）",
+          "fillRate": 100,
+          "example": "PVG -> TSN",
+          "primary": true
+        },
+        {
+          "name": "origin_city",
+          "type": "string",
+          "description": "始发城市与机场三字码",
+          "fillRate": 100,
+          "example": "上海 (PVG)",
+          "primary": true
+        },
+        {
+          "name": "dest_iata",
+          "type": "string",
+          "description": "目的机场 IATA 代码",
+          "fillRate": 100,
+          "example": "TSN",
+          "primary": false
+        },
+        {
+          "name": "status_text",
+          "type": "enum",
+          "description": "标准化中文航班状态",
+          "fillRate": 100,
+          "example": "起飞",
+          "primary": true
+        },
+        {
+          "name": "status_code",
+          "type": "string",
+          "description": "原始航班状态码",
+          "fillRate": 100,
+          "example": "1",
+          "primary": false
+        },
+        {
+          "name": "aircraft_type",
+          "type": "string",
+          "description": "执飞机型（如 B738 / A320）",
+          "fillRate": 100,
+          "example": "B738",
+          "primary": true
+        },
+        {
+          "name": "aircraft_reg",
+          "type": "string",
+          "description": "飞机注册号（机尾号）",
+          "fillRate": 100,
+          "example": "B1721",
+          "primary": true
+        },
+        {
+          "name": "scheduled_dep",
+          "type": "datetime",
+          "description": "计划起飞时间（起飞机场当地时区）",
+          "fillRate": 100,
+          "example": "2026-11-27 21:55",
+          "primary": true
+        },
+        {
+          "name": "actual_dep",
+          "type": "datetime",
+          "description": "实际起飞时间",
+          "fillRate": 100,
+          "example": "2026-11-27 22:39",
+          "primary": true
+        },
+        {
+          "name": "scheduled_arr",
+          "type": "datetime",
+          "description": "计划到达时间（目的机场当地时区）",
+          "fillRate": 100,
+          "example": "2026-11-28 00:15",
+          "primary": true
+        },
+        {
+          "name": "estimated_arr",
+          "type": "datetime",
+          "description": "预计到达时间",
+          "fillRate": 100,
+          "example": "2026-11-28 00:28",
+          "primary": false
+        },
+        {
+          "name": "actual_arr",
+          "type": "datetime",
+          "description": "实际到达时间",
+          "fillRate": 100,
+          "example": "—",
+          "primary": false
+        },
+        {
+          "name": "is_codeshare",
+          "type": "boolean",
+          "description": "是否代码共享执行标识",
+          "fillRate": 100,
+          "example": "False",
+          "primary": false
+        }
+      ],
+      "records": [
+        {
+          "fnum": "FM9119",
+          "airline": "FM",
+          "route": "PVG -> TSN",
+          "origin_city": "上海 (PVG)",
+          "dest_iata": "TSN",
+          "status_text": "起飞",
+          "status_code": "1",
+          "aircraft_type": "B738",
+          "aircraft_reg": "B1721",
+          "scheduled_dep": "2026-11-27 21:55",
+          "actual_dep": "2026-11-27 22:39",
+          "scheduled_arr": "2026-11-28 00:15",
+          "estimated_arr": "2026-11-28 00:28",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "MF8356",
+          "airline": "MF",
+          "route": "CAN -> TSN",
+          "origin_city": "广州 (CAN)",
+          "dest_iata": "TSN",
+          "status_text": "到达",
+          "status_code": "2",
+          "aircraft_type": "B738",
+          "aircraft_reg": "B7823",
+          "scheduled_dep": "2026-11-27 21:10",
+          "actual_dep": "2026-11-27 21:24",
+          "scheduled_arr": "2026-11-28 00:20",
+          "estimated_arr": "2026-11-28 00:00",
+          "actual_arr": "2026-11-27 23:55",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "FM9162",
+          "airline": "FM",
+          "route": "KMG -> TSN",
+          "origin_city": "昆明 (KMG)",
+          "dest_iata": "TSN",
+          "status_text": "起飞",
+          "status_code": "1",
+          "aircraft_type": "B738",
+          "aircraft_reg": "B6698",
+          "scheduled_dep": "2026-11-27 21:00",
+          "actual_dep": "2026-11-27 21:14",
+          "scheduled_arr": "2026-11-28 00:30",
+          "estimated_arr": "2026-11-28 00:01",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "I99899",
+          "airline": "I9",
+          "route": "FOC -> TSN",
+          "origin_city": "福州 (FOC)",
+          "dest_iata": "TSN",
+          "status_text": "起飞",
+          "status_code": "1",
+          "aircraft_type": "B77L",
+          "aircraft_reg": "B2082",
+          "scheduled_dep": "2026-11-27 22:45",
+          "actual_dep": "2026-11-27 23:09",
+          "scheduled_arr": "2026-11-28 00:54",
+          "estimated_arr": "—",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "BK3108",
+          "airline": "BK",
+          "route": "XIY -> TSN",
+          "origin_city": "西安 (XIY)",
+          "dest_iata": "TSN",
+          "status_text": "起飞",
+          "status_code": "1",
+          "aircraft_type": "B739",
+          "aircraft_reg": "B1420",
+          "scheduled_dep": "2026-11-27 23:05",
+          "actual_dep": "2026-11-27 23:01",
+          "scheduled_arr": "2026-11-28 00:55",
+          "estimated_arr": "2026-11-28 00:51",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "3U6364",
+          "airline": "3U",
+          "route": "FOC -> TSN",
+          "origin_city": "福州 (FOC)",
+          "dest_iata": "TSN",
+          "status_text": "起飞",
+          "status_code": "1",
+          "aircraft_type": "A321",
+          "aircraft_reg": "B9937",
+          "scheduled_dep": "2026-11-27 22:10",
+          "actual_dep": "2026-11-27 23:15",
+          "scheduled_arr": "2026-11-28 00:55",
+          "estimated_arr": "2026-11-28 01:45",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "GS7886",
+          "airline": "GS",
+          "route": "SYX -> TSN",
+          "origin_city": "三亚 (SYX)",
+          "dest_iata": "TSN",
+          "status_text": "起飞",
+          "status_code": "1",
+          "aircraft_type": "A20N",
+          "aircraft_reg": "B32FL",
+          "scheduled_dep": "2026-11-27 20:15",
+          "actual_dep": "2026-11-27 20:28",
+          "scheduled_arr": "2026-11-28 01:20",
+          "estimated_arr": "—",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "GS7886",
+          "airline": "GS",
+          "route": "YIH -> TSN",
+          "origin_city": "宜昌 (YIH)",
+          "dest_iata": "TSN",
+          "status_text": "起飞",
+          "status_code": "1",
+          "aircraft_type": "A20N",
+          "aircraft_reg": "B32FL",
+          "scheduled_dep": "2026-11-27 23:20",
+          "actual_dep": "2026-11-27 23:24",
+          "scheduled_arr": "2026-11-28 01:20",
+          "estimated_arr": "2026-11-28 01:28",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "CF236",
+          "airline": "CF",
+          "route": "KIX -> TSN",
+          "origin_city": "大阪 (KIX)",
+          "dest_iata": "TSN",
+          "status_text": "计划",
+          "status_code": "0",
+          "aircraft_type": "73F",
+          "aircraft_reg": "—",
+          "scheduled_dep": "2026-11-28 03:30",
+          "actual_dep": "—",
+          "scheduled_arr": "2026-11-28 04:50",
+          "estimated_arr": "—",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "O37144",
+          "airline": "O3",
+          "route": "EHU -> TSN",
+          "origin_city": "鄂州 (EHU)",
+          "dest_iata": "TSN",
+          "status_text": "计划",
+          "status_code": "0",
+          "aircraft_type": "B752",
+          "aircraft_reg": "B2828",
+          "scheduled_dep": "2026-11-28 04:15",
+          "actual_dep": "—",
+          "scheduled_arr": "2026-11-28 06:05",
+          "estimated_arr": "—",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "CF9102",
+          "airline": "CF",
+          "route": "NKG -> TSN",
+          "origin_city": "南京 (NKG)",
+          "dest_iata": "TSN",
+          "status_text": "计划",
+          "status_code": "0",
+          "aircraft_type": "B734",
+          "aircraft_reg": "B2891",
+          "scheduled_dep": "2026-11-28 06:05",
+          "actual_dep": "—",
+          "scheduled_arr": "2026-11-28 07:33",
+          "estimated_arr": "—",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "TR138",
+          "airline": "TR",
+          "route": "SIN -> TSN",
+          "origin_city": "新加坡 (SIN)",
+          "dest_iata": "TSN",
+          "status_text": "计划",
+          "status_code": "0",
+          "aircraft_type": "B788",
+          "aircraft_reg": "9VOFB",
+          "scheduled_dep": "2026-11-28 01:45",
+          "actual_dep": "—",
+          "scheduled_arr": "2026-11-28 07:50",
+          "estimated_arr": "—",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "GS7674",
+          "airline": "GS",
+          "route": "XIY -> TSN",
+          "origin_city": "西安 (XIY)",
+          "dest_iata": "TSN",
+          "status_text": "计划",
+          "status_code": "0",
+          "aircraft_type": "A320",
+          "aircraft_reg": "B1658",
+          "scheduled_dep": "2026-11-28 07:30",
+          "actual_dep": "—",
+          "scheduled_arr": "2026-11-28 09:20",
+          "estimated_arr": "—",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "3U8013",
+          "airline": "3U",
+          "route": "CKG -> TSN",
+          "origin_city": "重庆 (CKG)",
+          "dest_iata": "TSN",
+          "status_text": "计划",
+          "status_code": "0",
+          "aircraft_type": "A20N",
+          "aircraft_reg": "B32KW",
+          "scheduled_dep": "2026-11-28 06:50",
+          "actual_dep": "—",
+          "scheduled_arr": "2026-11-28 09:25",
+          "estimated_arr": "—",
+          "actual_arr": "—",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "HU7659",
+          "airline": "HU",
+          "route": "DLC -> TSN",
+          "origin_city": "大连 (DLC)",
+          "dest_iata": "TSN",
+          "status_text": "计划",
+          "status_code": "0",
+          "aircraft_type": "B738",
+          "aircraft_reg": "B6808",
+          "scheduled_dep": "2026-11-28 08:15",
+          "actual_dep": "—",
+          "scheduled_arr": "2026-11-28 09:30",
+          "estimated_arr": "—",
+          "actual_arr": "—",
+          "is_codeshare": false
+        }
+      ]
+    },
+    {
+      "id": "approaching-flights",
+      "name": "即将到达（含 ADS-B ETA）",
+      "subtitle": "Approaching with ADS-B ETA",
+      "description": "即将进近落地的在飞航班快照，附带基于 ADS-B 广播轨迹计算的 `adsb_eta` 预计到达时间。",
+      "sourceTotalCount": 3,
+      "sampleCount": 3,
+      "capturedAt": "2026-11-28",
+      "primaryColumns": [
+        "fnum",
+        "origin_city",
+        "status_text",
+        "aircraft_type",
+        "aircraft_reg",
+        "actual_dep",
+        "adsb_eta"
+      ],
+      "schema": [
+        {
+          "name": "fnum",
+          "type": "string",
+          "description": "航班号（如 FM9119）",
+          "fillRate": 100,
+          "example": "FM9162",
+          "primary": true
+        },
+        {
+          "name": "airline",
+          "type": "string",
+          "description": "航司 IATA 二字码",
+          "fillRate": 100,
+          "example": "FM",
+          "primary": true
+        },
+        {
+          "name": "route",
+          "type": "string",
+          "description": "起降航线（始发 IATA -> 目的 IATA）",
+          "fillRate": 100,
+          "example": "KMG -> TSN",
+          "primary": true
+        },
+        {
+          "name": "origin_city",
+          "type": "string",
+          "description": "始发城市与机场三字码",
+          "fillRate": 100,
+          "example": "昆明 (KMG)",
+          "primary": true
+        },
+        {
+          "name": "dest_iata",
+          "type": "string",
+          "description": "目的机场 IATA 代码",
+          "fillRate": 100,
+          "example": "TSN",
+          "primary": false
+        },
+        {
+          "name": "status_text",
+          "type": "enum",
+          "description": "标准化中文航班状态",
+          "fillRate": 100,
+          "example": "起飞",
+          "primary": true
+        },
+        {
+          "name": "status_code",
+          "type": "string",
+          "description": "原始航班状态码",
+          "fillRate": 100,
+          "example": "1",
+          "primary": false
+        },
+        {
+          "name": "aircraft_type",
+          "type": "string",
+          "description": "执飞机型（如 B738 / A320）",
+          "fillRate": 100,
+          "example": "B738",
+          "primary": true
+        },
+        {
+          "name": "aircraft_reg",
+          "type": "string",
+          "description": "飞机注册号（机尾号）",
+          "fillRate": 100,
+          "example": "B6698",
+          "primary": true
+        },
+        {
+          "name": "scheduled_dep",
+          "type": "datetime",
+          "description": "计划起飞时间（起飞机场当地时区）",
+          "fillRate": 100,
+          "example": "2026-11-27 21:00",
+          "primary": true
+        },
+        {
+          "name": "actual_dep",
+          "type": "datetime",
+          "description": "实际起飞时间",
+          "fillRate": 100,
+          "example": "2026-11-27 21:14",
+          "primary": true
+        },
+        {
+          "name": "scheduled_arr",
+          "type": "datetime",
+          "description": "计划到达时间（目的机场当地时区）",
+          "fillRate": 100,
+          "example": "2026-11-28 00:30",
+          "primary": true
+        },
+        {
+          "name": "estimated_arr",
+          "type": "datetime",
+          "description": "预计到达时间",
+          "fillRate": 100,
+          "example": "2026-11-28 00:01",
+          "primary": false
+        },
+        {
+          "name": "actual_arr",
+          "type": "datetime",
+          "description": "实际到达时间",
+          "fillRate": 100,
+          "example": "—",
+          "primary": false
+        },
+        {
+          "name": "is_codeshare",
+          "type": "boolean",
+          "description": "是否代码共享执行标识",
+          "fillRate": 100,
+          "example": "False",
+          "primary": false
+        },
+        {
+          "name": "adsb_eta",
+          "type": "datetime",
+          "description": "基于 ADS-B 实时轨迹推算的预计落地时间",
+          "fillRate": 100,
+          "example": "2026-11-28 00:18",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "fnum": "FM9162",
+          "airline": "FM",
+          "route": "KMG -> TSN",
+          "origin_city": "昆明 (KMG)",
+          "dest_iata": "TSN",
+          "status_text": "起飞",
+          "status_code": "1",
+          "aircraft_type": "B738",
+          "aircraft_reg": "B6698",
+          "scheduled_dep": "2026-11-27 21:00",
+          "actual_dep": "2026-11-27 21:14",
+          "scheduled_arr": "2026-11-28 00:30",
+          "estimated_arr": "2026-11-28 00:01",
+          "actual_arr": "—",
+          "is_codeshare": false,
+          "adsb_eta": "2026-11-28 00:18"
+        },
+        {
+          "fnum": "FM9119",
+          "airline": "FM",
+          "route": "PVG -> TSN",
+          "origin_city": "上海 (PVG)",
+          "dest_iata": "TSN",
+          "status_text": "起飞",
+          "status_code": "1",
+          "aircraft_type": "B738",
+          "aircraft_reg": "B1721",
+          "scheduled_dep": "2026-11-27 21:55",
+          "actual_dep": "2026-11-27 22:39",
+          "scheduled_arr": "2026-11-28 00:15",
+          "estimated_arr": "2026-11-28 00:28",
+          "actual_arr": "—",
+          "is_codeshare": false,
+          "adsb_eta": "2026-11-28 00:26"
+        },
+        {
+          "fnum": "BK3108",
+          "airline": "BK",
+          "route": "XIY -> TSN",
+          "origin_city": "西安 (XIY)",
+          "dest_iata": "TSN",
+          "status_text": "起飞",
+          "status_code": "1",
+          "aircraft_type": "B739",
+          "aircraft_reg": "B1420",
+          "scheduled_dep": "2026-11-27 23:05",
+          "actual_dep": "2026-11-27 23:01",
+          "scheduled_arr": "2026-11-28 00:55",
+          "estimated_arr": "2026-11-28 00:51",
+          "actual_arr": "—",
+          "is_codeshare": false,
+          "adsb_eta": "2026-11-28 00:38"
+        }
+      ]
+    },
+    {
+      "id": "arrived-flights",
+      "name": "已到达航班记录",
+      "subtitle": "Arrived Flights Log",
+      "description": "已实际落地的进港航班闭环记录，包含计划起降与实际起降完整时间对照。",
+      "sourceTotalCount": 4,
+      "sampleCount": 4,
+      "capturedAt": "2026-11-28",
+      "primaryColumns": [
+        "fnum",
+        "origin_city",
+        "status_text",
+        "aircraft_type",
+        "aircraft_reg",
+        "actual_dep",
+        "actual_arr"
+      ],
+      "schema": [
+        {
+          "name": "fnum",
+          "type": "string",
+          "description": "航班号（如 FM9119）",
+          "fillRate": 100,
+          "example": "CF9151",
+          "primary": true
+        },
+        {
+          "name": "airline",
+          "type": "string",
+          "description": "航司 IATA 二字码",
+          "fillRate": 100,
+          "example": "CF",
+          "primary": true
+        },
+        {
+          "name": "route",
+          "type": "string",
+          "description": "起降航线（始发 IATA -> 目的 IATA）",
+          "fillRate": 100,
+          "example": "INC -> TSN",
+          "primary": true
+        },
+        {
+          "name": "origin_city",
+          "type": "string",
+          "description": "始发城市与机场三字码",
+          "fillRate": 100,
+          "example": "银川 (INC)",
+          "primary": true
+        },
+        {
+          "name": "dest_iata",
+          "type": "string",
+          "description": "目的机场 IATA 代码",
+          "fillRate": 100,
+          "example": "TSN",
+          "primary": false
+        },
+        {
+          "name": "status_text",
+          "type": "enum",
+          "description": "标准化中文航班状态",
+          "fillRate": 100,
+          "example": "到达",
+          "primary": true
+        },
+        {
+          "name": "status_code",
+          "type": "string",
+          "description": "原始航班状态码",
+          "fillRate": 100,
+          "example": "2",
+          "primary": false
+        },
+        {
+          "name": "aircraft_type",
+          "type": "string",
+          "description": "执飞机型（如 B738 / A320）",
+          "fillRate": 100,
+          "example": "B734",
+          "primary": true
+        },
+        {
+          "name": "aircraft_reg",
+          "type": "string",
+          "description": "飞机注册号（机尾号）",
+          "fillRate": 100,
+          "example": "B2513",
+          "primary": true
+        },
+        {
+          "name": "scheduled_dep",
+          "type": "datetime",
+          "description": "计划起飞时间（起飞机场当地时区）",
+          "fillRate": 100,
+          "example": "2026-11-27 22:30",
+          "primary": true
+        },
+        {
+          "name": "actual_dep",
+          "type": "datetime",
+          "description": "实际起飞时间",
+          "fillRate": 100,
+          "example": "2026-11-27 22:26",
+          "primary": true
+        },
+        {
+          "name": "scheduled_arr",
+          "type": "datetime",
+          "description": "计划到达时间（目的机场当地时区）",
+          "fillRate": 100,
+          "example": "2026-11-28 00:10",
+          "primary": true
+        },
+        {
+          "name": "estimated_arr",
+          "type": "datetime",
+          "description": "预计到达时间",
+          "fillRate": 100,
+          "example": "—",
+          "primary": false
+        },
+        {
+          "name": "actual_arr",
+          "type": "datetime",
+          "description": "实际到达时间",
+          "fillRate": 100,
+          "example": "2026-11-28 00:04",
+          "primary": false
+        },
+        {
+          "name": "is_codeshare",
+          "type": "boolean",
+          "description": "是否代码共享执行标识",
+          "fillRate": 100,
+          "example": "False",
+          "primary": false
+        }
+      ],
+      "records": [
+        {
+          "fnum": "CF9151",
+          "airline": "CF",
+          "route": "INC -> TSN",
+          "origin_city": "银川 (INC)",
+          "dest_iata": "TSN",
+          "status_text": "到达",
+          "status_code": "2",
+          "aircraft_type": "B734",
+          "aircraft_reg": "B2513",
+          "scheduled_dep": "2026-11-27 22:30",
+          "actual_dep": "2026-11-27 22:26",
+          "scheduled_arr": "2026-11-28 00:10",
+          "estimated_arr": "—",
+          "actual_arr": "2026-11-28 00:04",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "MF8155",
+          "airline": "MF",
+          "route": "XMN -> TSN",
+          "origin_city": "厦门 (XMN)",
+          "dest_iata": "TSN",
+          "status_text": "到达",
+          "status_code": "2",
+          "aircraft_type": "B738",
+          "aircraft_reg": "B5846",
+          "scheduled_dep": "2026-11-27 21:10",
+          "actual_dep": "2026-11-27 21:35",
+          "scheduled_arr": "2026-11-28 00:05",
+          "estimated_arr": "2026-11-28 00:01",
+          "actual_arr": "2026-11-27 23:58",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "MF8191",
+          "airline": "MF",
+          "route": "FOC -> TSN",
+          "origin_city": "福州 (FOC)",
+          "dest_iata": "TSN",
+          "status_text": "到达",
+          "status_code": "2",
+          "aircraft_type": "B738",
+          "aircraft_reg": "B5707",
+          "scheduled_dep": "2026-11-27 21:15",
+          "actual_dep": "2026-11-27 21:27",
+          "scheduled_arr": "2026-11-28 00:05",
+          "estimated_arr": "2026-11-27 23:54",
+          "actual_arr": "2026-11-27 23:44",
+          "is_codeshare": false
+        },
+        {
+          "fnum": "MF8147",
+          "airline": "MF",
+          "route": "JJN -> TSN",
+          "origin_city": "泉州 (JJN)",
+          "dest_iata": "TSN",
+          "status_text": "到达",
+          "status_code": "2",
+          "aircraft_type": "B738",
+          "aircraft_reg": "B1355",
+          "scheduled_dep": "2026-11-27 21:00",
+          "actual_dep": "2026-11-27 20:56",
+          "scheduled_arr": "2026-11-28 00:05",
+          "estimated_arr": "2026-11-27 23:20",
+          "actual_arr": "2026-11-27 23:13",
+          "is_codeshare": false
+        }
+      ]
+    }
+  ],
+  "platform": "web"
+}

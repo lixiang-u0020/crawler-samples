@@ -1,0 +1,311 @@
+{
+  "slug": "obei",
+  "name": "欧贝采购",
+  "englishName": "Obei Notices",
+  "platform": "web",
+  "category": "政企招采",
+  "domainLabel": "obei.com.cn",
+  "summary": "工业品寻源采购公告列表样本，记录招标询价标题、发布时间与寻源方式编码。",
+  "highlights": [
+    "采集 100 条最新寻源公告",
+    "保留发布时间与寻源方式代码"
+  ],
+  "tags": [
+    "招投标",
+    "采购公告"
+  ],
+  "updatedAt": "2026-10-14",
+  "datasets": [
+    {
+      "id": "sourcing-notices",
+      "name": "寻源采购公告",
+      "subtitle": "Sourcing Notices",
+      "description": "从 100 条工业品采购公告中抽样 40 条，展示公告标题、发布时间与寻源类型。",
+      "sourceTotalCount": 100,
+      "sampleCount": 40,
+      "capturedAt": "2026-10-14",
+      "primaryColumns": [
+        "title",
+        "source_method",
+        "method_code",
+        "publish_time"
+      ],
+      "schema": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "公告标题",
+          "fillRate": 100,
+          "example": "昆钢基地炼铁厂非标机械备件公开询价。",
+          "primary": true
+        },
+        {
+          "name": "source_method",
+          "type": "string",
+          "description": "寻源方式名称",
+          "fillRate": 100,
+          "example": "PSCS",
+          "primary": true
+        },
+        {
+          "name": "method_code",
+          "type": "enum",
+          "description": "寻源方式代码",
+          "fillRate": 100,
+          "example": "PSCS",
+          "primary": true
+        },
+        {
+          "name": "publish_time",
+          "type": "datetime",
+          "description": "发布时间",
+          "fillRate": 100,
+          "example": "2026-10-14 15:32",
+          "primary": true
+        }
+      ],
+      "records": [
+        {
+          "title": "昆钢基地炼铁厂非标机械备件公开询价。",
+          "publish_time": "2026-10-14 15:32",
+          "source_method": "PSCS",
+          "method_code": "PSCS"
+        },
+        {
+          "title": "晋能控股集团晋能清洁能源科技股份公司晋中工厂材料2026年10月办公用品物资采购",
+          "publish_time": "2026-10-14 15:29",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "太钢用PLC/DCS 备件1项公开采购",
+          "publish_time": "2026-10-14 15:29",
+          "source_method": "PSCS",
+          "method_code": "PSCS"
+        },
+        {
+          "title": "晋能控股天安圣鑫煤业材料2026年10月计划各类螺栓采购一次内部＋公开发询",
+          "publish_time": "2026-10-14 15:29",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股天安圣鑫煤业材料2026年9月计划劳保用品采购三次内部+公开发询",
+          "publish_time": "2026-10-14 15:28",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股天安圣鑫煤业材料2026年10月计划石子采购一次公开发询",
+          "publish_time": "2026-10-14 15:28",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "安居 侨龙应急消防远程供水系统生产项目 混凝土",
+          "publish_time": "2026-10-14 15:28",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "电仪类扫地车共1项公开采购 工号****   电话150****7194",
+          "publish_time": "2026-10-14 15:28",
+          "source_method": "PSCS",
+          "method_code": "PSCS"
+        },
+        {
+          "title": "晋能控股天安圣鑫煤业材料2026年10月计划方木采购一次公开发询",
+          "publish_time": "2026-10-14 15:28",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "电仪类位置传感器共2项公开采购 工号****   电话150****7194",
+          "publish_time": "2026-10-14 15:27",
+          "source_method": "PSCS",
+          "method_code": "PSCS"
+        },
+        {
+          "title": "柳州宝钢2026年9月混合气体（50：50）询价",
+          "publish_time": "2026-10-14 15:27",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "重钢西昌矿业高大树木排危工程项目",
+          "publish_time": "2026-10-14 15:27",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "铸锻厂锯床刀架",
+          "publish_time": "2026-10-14 15:27",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股集团科技公司材料26年10月材料物资采购",
+          "publish_time": "2026-10-14 15:27",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股集团科技公司材料26年10月材料物资采购",
+          "publish_time": "2026-10-14 15:27",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股天安圣鑫煤业材料2026年10月计划家具家电采购一次公开发询",
+          "publish_time": "2026-10-14 15:27",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股集团科技公司材料26年10月材料物资采购发询",
+          "publish_time": "2026-10-14 15:27",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "电仪类电磁流量计共3项公开采购 工号****   电话150****7194",
+          "publish_time": "2026-10-14 15:26",
+          "source_method": "PSCS",
+          "method_code": "PSCS"
+        },
+        {
+          "title": "气动隔膜泵等修复",
+          "publish_time": "2026-10-14 15:26",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "电仪类主令控制器共4项公开采购 工号****   电话150****7194",
+          "publish_time": "2026-10-14 15:26",
+          "source_method": "PSCS",
+          "method_code": "PSCS"
+        },
+        {
+          "title": "晋能控股集团天安苇町煤业润宏队2026年10月份石粉材料物资采购（定向+公开）",
+          "publish_time": "2026-10-14 15:26",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股集团晋城公司美韵花园大酒店材料2026年9月日杂百货物资采购（二次采购）",
+          "publish_time": "2026-10-14 15:25",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "车间用安全帽询比价",
+          "publish_time": "2026-10-14 15:24",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "2026年10月临时计划四川大中矿业色锂中心所需不锈钢栏杆（楼梯扶手）包含安装采购",
+          "publish_time": "2026-10-14 15:24",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "安居 侨龙应急消防远程供水系统生产项目 电线电缆",
+          "publish_time": "2026-10-14 15:23",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股集团天安公司苇町煤业材料2026年10月综采队扎带、万用表物资采购（定向+公开）",
+          "publish_time": "2026-10-14 15:23",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "清洗机备件",
+          "publish_time": "2026-10-14 15:23",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "2026年梅钢设备部辊道修复业务",
+          "publish_time": "2026-10-14 15:23",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股集团天安公司苇町煤业材料2026年10月综采队石灰石粉物资采购（定向+公开）",
+          "publish_time": "2026-10-14 15:22",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股集团天安公司苇町煤业材料2026年9月综采队退锚器物资采购（定向+公开二次）",
+          "publish_time": "2026-10-14 15:22",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "大中集团四川分子公司2026年10月份芝麻白火烧板踏步石材临时计划询价采购项目",
+          "publish_time": "2026-10-14 15:21",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "技服11月刀具一批",
+          "publish_time": "2026-10-14 15:20",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "重庆市九龙万博皮带防护网计划询价公告（2026.10.14急件）",
+          "publish_time": "2026-10-14 15:19",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股华越机械广瑞达公司配件2026年10月标准件采购（三次公询）",
+          "publish_time": "2026-10-14 15:19",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "安居 侨龙应急消防远程供水系统生产项目",
+          "publish_time": "2026-10-14 15:19",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "10月14号重庆博奥打码工装&整形工装询比价",
+          "publish_time": "2026-10-14 15:18",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股煤业集团马道头煤业配件2026年8月大型队电气配件（第三次发询）",
+          "publish_time": "2026-10-14 15:18",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股煤业集团同忻煤矿山西有限公司26年配件液力偶合器等8项采购",
+          "publish_time": "2026-10-14 15:18",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "晋能控股煤业集团马道头煤业配件2026年9月选煤厂浓缩机配件（第二次发询）",
+          "publish_time": "2026-10-14 15:18",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        },
+        {
+          "title": "车间用门钉等询比价",
+          "publish_time": "2026-10-14 15:17",
+          "source_method": "询比价",
+          "method_code": "RAQ"
+        }
+      ]
+    }
+  ]
+}

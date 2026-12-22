@@ -1,0 +1,620 @@
+{
+  "slug": "piaoxingqiu",
+  "name": "票星球",
+  "englishName": "Piaoxingqiu Events",
+  "platform": "web",
+  "category": "票务演出",
+  "domainLabel": "piaoxingqiu.com",
+  "summary": "演唱会及线下演出票务列表样本，包含演出城市、场馆、演出排期、售票状态与最低票价。",
+  "highlights": [
+    "完整收录 46 场在售/待售演出记录",
+    "移除海报图链，保留核心排期与票价"
+  ],
+  "tags": [
+    "演出票务",
+    "排期价格"
+  ],
+  "updatedAt": "2026-10-14",
+  "datasets": [
+    {
+      "id": "concert-shows",
+      "name": "演出场次列表",
+      "subtitle": "Concert & Show List",
+      "description": "46 场演唱会与演出项目明细，覆盖城市、场馆、开演日期、在售状态与起售价。",
+      "sourceTotalCount": 46,
+      "sampleCount": 46,
+      "capturedAt": "2026-10-14",
+      "primaryColumns": [
+        "show_name",
+        "category",
+        "city",
+        "venue",
+        "show_date",
+        "status",
+        "min_price"
+      ],
+      "schema": [
+        {
+          "name": "show_id",
+          "type": "string",
+          "description": "演出项目 ID（局部脱敏）",
+          "fillRate": 100,
+          "example": "6aa8e1****1f9a",
+          "primary": false
+        },
+        {
+          "name": "show_name",
+          "type": "string",
+          "description": "演出名称",
+          "fillRate": 100,
+          "example": "【佛山】那英「我来，因为你在」巡回演唱会-佛山站",
+          "primary": true
+        },
+        {
+          "name": "category",
+          "type": "enum",
+          "description": "演出类别",
+          "fillRate": 100,
+          "example": "演唱会",
+          "primary": true
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "description": "演出城市",
+          "fillRate": 100,
+          "example": "佛山市",
+          "primary": true
+        },
+        {
+          "name": "venue",
+          "type": "string",
+          "description": "演出场馆",
+          "fillRate": 100,
+          "example": "佛山国际体育文化演艺中心",
+          "primary": true
+        },
+        {
+          "name": "show_date",
+          "type": "string",
+          "description": "演出时间范围",
+          "fillRate": 100,
+          "example": "2026.10.17 19:00",
+          "primary": true
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "description": "售票状态",
+          "fillRate": 100,
+          "example": "ONSALE",
+          "primary": true
+        },
+        {
+          "name": "min_price",
+          "type": "number",
+          "description": "最低票价（元）",
+          "fillRate": 100,
+          "example": "380.0",
+          "primary": true
+        },
+        {
+          "name": "session_num",
+          "type": "number",
+          "description": "场次数量",
+          "fillRate": 100,
+          "example": "1",
+          "primary": false
+        }
+      ],
+      "records": [
+        {
+          "show_id": "6aa8e1****1f9a",
+          "show_name": "【佛山】那英「我来，因为你在」巡回演唱会-佛山站",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山国际体育文化演艺中心",
+          "show_date": "2026.10.17 19:00",
+          "status": "ONSALE",
+          "min_price": 380.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6aa774****c9a6",
+          "show_name": "【广州】2026 威神V演唱会 [BORN THIS Way] 广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "广州亚运城综合体育馆",
+          "show_date": "2026.10.17 - 10.18",
+          "status": "PRESALE",
+          "min_price": 480.0,
+          "session_num": 2
+        },
+        {
+          "show_id": "6ab0b1****0cc2",
+          "show_name": "【广州】2026 张新成巡回演唱会-新程 NewJourney-广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "广州体育馆1号馆",
+          "show_date": "2026.10.24 19:00",
+          "status": "PRESALE",
+          "min_price": 380.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6aa3d6****2599",
+          "show_name": "【广州】GO WITH THE FLOW林峯演唱会-广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "宝能广州国际体育演艺中心",
+          "show_date": "2026.12.05 19:00",
+          "status": "PRESALE",
+          "min_price": 480.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a9fd1****801d",
+          "show_name": "【佛山】2026张智霖“在”巡回演唱会-佛山站",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山国际体育文化演艺中心",
+          "show_date": "2026.10.24 19:00",
+          "status": "PRESALE",
+          "min_price": 480.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6aa7bf****6636",
+          "show_name": "【佛山】黄霄雲2026「宇宙无敌号2.0」巡回演唱会-佛山站",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山国际体育文化演艺中心",
+          "show_date": "2026.10.31 19:00",
+          "status": "PRESALE",
+          "min_price": 380.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6aa7a5****aba3",
+          "show_name": "【福州】秀域·欢子「我的青春有你」2026巡回演唱会-福州站",
+          "category": "演唱会",
+          "city": "福州市",
+          "venue": "福州海峡奥体中心-体育场",
+          "show_date": "2026.11.21 19:00",
+          "status": "PRESALE",
+          "min_price": 280.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a8ec4****c5cc",
+          "show_name": "【厦门】2026 威神V演唱会 [BORN THIS Way] 厦门站",
+          "category": "演唱会",
+          "city": "厦门市",
+          "venue": "厦门集美嘉庚体育馆",
+          "show_date": "2026.10.14 18:30",
+          "status": "ONSALE",
+          "min_price": 499.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a8bbd****6375",
+          "show_name": "【广州】王力宏「最好的地方II」世界巡回演唱会-广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "广东省奥林匹克体育中心体育场",
+          "show_date": "2026.11.07 - 11.08",
+          "status": "PENDING",
+          "min_price": 380.0,
+          "session_num": 2
+        },
+        {
+          "show_id": "6a69e1****d43b",
+          "show_name": "【佛山】Dearest Dear Jane Live 2026 in FoShan",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山国际体育文化演艺中心",
+          "show_date": "2026.12.12 19:30",
+          "status": "PRESALE",
+          "min_price": 380.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6ac5d2****f7f2",
+          "show_name": "【福州】汪苏泷2026「明日世界」世界巡回演唱会-福州站",
+          "category": "演唱会",
+          "city": "福州市",
+          "venue": "福州海峡奥林匹克体育中心体育场",
+          "show_date": "2026.11.13 - 11.15",
+          "status": "PENDING",
+          "min_price": 380.0,
+          "session_num": 3
+        },
+        {
+          "show_id": "6aa8da****df6e",
+          "show_name": "【广州】Charlie Puth: Whatever's Clever！World Tour-广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "大湾区文化体育中心体育场",
+          "show_date": "2026.10.23 19:00",
+          "status": "PRESALE",
+          "min_price": 580.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6aac9e****ebf4",
+          "show_name": "【厦门】周深2026「深深的」巡回演唱会-厦门站",
+          "category": "演唱会",
+          "city": "厦门市",
+          "venue": "厦门奥体中心-白鹭体育场",
+          "show_date": "2026.11.21 - 11.22",
+          "status": "PENDING",
+          "min_price": 399.0,
+          "session_num": 2
+        },
+        {
+          "show_id": "6aaca1****7817",
+          "show_name": "【佛山】周深2026「深深的」巡回演唱会-佛山站",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山世纪莲体育中心体育场",
+          "show_date": "2026.12.05 - 12.06",
+          "status": "PENDING",
+          "min_price": 399.0,
+          "session_num": 2
+        },
+        {
+          "show_id": "6a7039****2e5f",
+          "show_name": "【广州】「整晚哈音乐」庾澄庆2026巡回演唱会-广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "宝能广州国际体育演艺中心",
+          "show_date": "2026.11.14 19:00",
+          "status": "PRESALE",
+          "min_price": 480.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6aaca2****0400",
+          "show_name": "【南宁】周深2026「深深的」巡回演唱会-南宁站",
+          "category": "演唱会",
+          "city": "南宁市",
+          "venue": "广西体育中心主体育场",
+          "show_date": "2026.12.31 - 2027.01.01",
+          "status": "PENDING",
+          "min_price": 399.0,
+          "session_num": 2
+        },
+        {
+          "show_id": "6a826f****96ae",
+          "show_name": "【福州】EvolutionNicLive谢霆锋进化演唱会-福州站",
+          "category": "演唱会",
+          "city": "福州市",
+          "venue": "福州海峡奥林匹克体育中心体育场",
+          "show_date": "2026.11.28 19:00",
+          "status": "PENDING",
+          "min_price": 380.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a97c1****2704",
+          "show_name": "【广州】2026张韶涵「玩家」巡回演唱会-广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "广州天河体育中心体育场",
+          "show_date": "2026.12.26 - 12.27",
+          "status": "PRESALE",
+          "min_price": 200.0,
+          "session_num": 2
+        },
+        {
+          "show_id": "6a9926****8fec",
+          "show_name": "【佛山】2026动力火车一路向前巡回演唱会 佛山站",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山国际体育文化演艺中心",
+          "show_date": "2026.11.21 19:30",
+          "status": "PRESALE",
+          "min_price": 380.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a9a46****dd14",
+          "show_name": "【柳州】音浪之约2.0超级演唱会",
+          "category": "演唱会",
+          "city": "柳州市",
+          "venue": "柳州体育中心体育场",
+          "show_date": "2026.10.24 19:30",
+          "status": "PRESALE",
+          "min_price": 288.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a50bd****8073",
+          "show_name": "【广州】蔡琴「不要告别」演唱会-广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "广州体育馆1号馆",
+          "show_date": "2026.10.31 19:30",
+          "status": "PRESALE",
+          "min_price": 299.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6ab253****9231",
+          "show_name": "【顺德】《佳人有约》陈佳巡回演唱会顺德站",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山市顺德演艺中心大剧院",
+          "show_date": "2026.12.04 - 12.05",
+          "status": "ONSALE",
+          "min_price": 180.0,
+          "session_num": 2
+        },
+        {
+          "show_id": "6ac8ad****c15d",
+          "show_name": "【厦门】黄霄雲2026「宇宙无敌号2.0」巡回演唱会-厦门站",
+          "category": "演唱会",
+          "city": "厦门市",
+          "venue": "厦门奥林匹克体育中心-凤凰体育馆",
+          "show_date": "2026.11.28 19:00",
+          "status": "PENDING",
+          "min_price": 380.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6ab3ae****5512",
+          "show_name": "【佛山】《声声不息·港乐经典金曲演唱会》",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山市顺德演艺中心大剧院",
+          "show_date": "2027.01.01 20:00",
+          "status": "ONSALE",
+          "min_price": 80.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "68ad5d****4f01",
+          "show_name": "【广州】GO WITH THE FLOW林峯演唱会-广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "宝能广州国际体育演艺中心",
+          "show_date": "2025.09.28 19:00",
+          "status": "DELAY",
+          "min_price": 480.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a856d****c126",
+          "show_name": "【佛山】 黄凯芹40年来佛山演唱会",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山国际体育文化演艺中心",
+          "show_date": "2026.11.28 19:00",
+          "status": "PRESALE",
+          "min_price": 398.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6888b4****7d38",
+          "show_name": "【南宁】super star•超聚星演唱会-南宁站",
+          "category": "演唱会",
+          "city": "南宁市",
+          "venue": "广西体育中心主体育场",
+          "show_date": "2025.10.02 20:00",
+          "status": "DELAY",
+          "min_price": 298.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6881b9****668f",
+          "show_name": "【佛山】h3R3刘清云2025「时空门」巡回演唱会-佛山站",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山国际体育文化演艺中心",
+          "show_date": "2025.09.27 19:00",
+          "status": "DELAY",
+          "min_price": 299.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6ab0ec****326e",
+          "show_name": "【广州】声声不息·港乐经典金曲演唱会",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "广东省友谊剧院",
+          "show_date": "2027.01.02 19:30",
+          "status": "ONSALE",
+          "min_price": 70.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6aa8c0****f1d6",
+          "show_name": "【广州】[限时特惠]一生中最爱港粤经典金曲演唱会",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "广州正佳大剧院",
+          "show_date": "2026.10.17 19:30",
+          "status": "ONSALE",
+          "min_price": 68.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "68d0fd****0767",
+          "show_name": "【广州】曾轶可「迷人的危险Captivating Danger」巡演·广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "广州中山纪念堂",
+          "show_date": "2025.11.29 19:30",
+          "status": "DELAY",
+          "min_price": 380.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "66d851****67d8",
+          "show_name": "【广州】隔壁老樊_樊凯杰《隔壁》2024同名专辑首唱巡回演唱会广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "广州亚运城综合体育馆",
+          "show_date": "2024.10.13 19:00",
+          "status": "DELAY",
+          "min_price": 380.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a86de****76b9",
+          "show_name": "【厦门】step.jad依加《Nightstep夜奔·巡城礼》2026保利剧院巡演",
+          "category": "演唱会",
+          "city": "厦门市",
+          "venue": "厦门嘉庚剧院",
+          "show_date": "2026.11.07 20:00",
+          "status": "ONSALE",
+          "min_price": 100.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "65703a****ef90",
+          "show_name": "【佛山】港乐·新青年摇滚演唱会&BEYOND ·黄贯中 /布志纶/邓智伟/农夫/supper moment",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山国际体育文化演艺中心",
+          "show_date": "2024.01.07 19:30",
+          "status": "DELAY",
+          "min_price": 280.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "64f561****aa99",
+          "show_name": "【佛山】2023赵传“人生大梦”世界巡回演唱会-佛山站",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山国际体育文化演艺中心",
+          "show_date": "2023.10.28 19:30",
+          "status": "DELAY",
+          "min_price": 380.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "68a5a5****7a3b",
+          "show_name": "【云浮】2025 迎中秋港台巨星演唱会-新兴站",
+          "category": "演唱会",
+          "city": "云浮市",
+          "venue": "云浮市新兴县体育中心",
+          "show_date": "2025.10.05 20:00",
+          "status": "DELAY",
+          "min_price": 180.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "68246e****54ac",
+          "show_name": "【佛山】6.1HEYU嗨呦！音乐之夜",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山潭州国际会展中心",
+          "show_date": "2025.06.01 19:30",
+          "status": "DELAY",
+          "min_price": 280.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a897b****9ef4",
+          "show_name": "【广州】伊莲《我的名字叫伊莲》法国香颂天后2026演唱会",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "广州白云国际会议中心世纪大会堂",
+          "show_date": "2026.11.08 19:30",
+          "status": "ONSALE",
+          "min_price": 100.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6ab887****898a",
+          "show_name": "【广州】祈Inory 2026个人巡演「祈航的风」 律动狂潮此声唯一系列",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "MAO Livehouse广州中大店（二号馆）",
+          "show_date": "2026.11.08 19:30",
+          "status": "ONSALE",
+          "min_price": 198.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a4cef****2f85",
+          "show_name": "【福州】【新年纪念专场】“真的爱你”致敬 BEYOND 黄家驹 33 周年演唱会",
+          "category": "演唱会",
+          "city": "福州市",
+          "venue": "福建会堂",
+          "show_date": "2026.12.31 19:30",
+          "status": "ONSALE",
+          "min_price": 50.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6abdd2****b89f",
+          "show_name": "【广州】南美Feuerstrings乐队（燃烧的弦）2026中国巡演广州站",
+          "category": "演唱会",
+          "city": "广州市",
+          "venue": "广州正佳大剧院",
+          "show_date": "2026.11.08 20:00",
+          "status": "ONSALE",
+          "min_price": 80.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "690c7a****ac77",
+          "show_name": "【佛山】《感恩-叶丽仪2025巡回演唱会-佛山站》",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山南海体育馆",
+          "show_date": "2025.12.27 19:00",
+          "status": "DELAY",
+          "min_price": 480.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a4b60****c88d",
+          "show_name": "【福州】10月23日《一生中最爱 港台金曲演唱会》",
+          "category": "演唱会",
+          "city": "福州市",
+          "venue": "福州大学城文化艺术中心—大剧场",
+          "show_date": "2026.10.23 19:30",
+          "status": "ONSALE",
+          "min_price": 68.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "682470****806b",
+          "show_name": "【佛山】5.31HEYU嗨呦！音乐之夜",
+          "category": "演唱会",
+          "city": "佛山市",
+          "venue": "佛山潭州国际会展中心",
+          "show_date": "2025.05.31 19:30",
+          "status": "DELAY",
+          "min_price": 280.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6accb3****134b",
+          "show_name": "【东莞】声名大造SUPER LIVE巡回演唱会-东莞站",
+          "category": "演唱会",
+          "city": "东莞市",
+          "venue": "东莞市体育中心体育场",
+          "show_date": "2026.12.05 19:30",
+          "status": "PENDING",
+          "min_price": 298.0,
+          "session_num": 1
+        },
+        {
+          "show_id": "6a5d7a****cf69",
+          "show_name": "【南宁 】《一生中最爱》港台金曲演唱会",
+          "category": "演唱会",
+          "city": "南宁市",
+          "venue": "广西文化艺术中心-大剧院",
+          "show_date": "2026.10.16 20:00",
+          "status": "ONSALE",
+          "min_price": 38.0,
+          "session_num": 1
+        }
+      ]
+    }
+  ]
+}
